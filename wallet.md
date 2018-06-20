@@ -23,7 +23,7 @@
 7. Backup HD Wallet data file
 
 Design notes:
-- Wallet needs to implement BIP32, BIP39 and BIP44 - Multi-purpose passphrase protected HD wallet.
+- Wallet should implement BIP32 (HD Wallet), BIP39 (Paper wallet), BIP39 (Mnemonic backups) and BIP44 (Multi-purpose passphrase protected HD wallet).
 - See account file format spec in [Accounts](https://github.com/spacemeshos/go-spacemesh/wiki/node)
 - We need to register a coin ID for Spacemesh Coin. See [BIP44](https://github.com/bitcoin/bips/blob/master/bip-0044.mediawiki) and [BIP44 LIST](https://github.com/satoshilabs/slips/blob/master/slip-0044.md)
 - TODO: Specify Wallet Web UI and interactive users flow.
