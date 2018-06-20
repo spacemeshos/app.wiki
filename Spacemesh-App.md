@@ -1,5 +1,3 @@
-## Spacemesh App
-
 Users interact with Spacemesh primary via `The Spacemesh UI APP`. The App include 2 main components:
 
 1. [Wallet](https://github.com/spacemeshos/spacemesh-app/wiki/wallet)
