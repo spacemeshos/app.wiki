@@ -8,3 +8,4 @@ Users interact with Spacemesh primary via `The Spacemesh APP`. The App include 2
 - We'd like the App to be primarily coded in Typescript for type safety 
 - The App should utilize the `Spacemesh API` via a Spacemesh gRPC server to connect to a local `Spacemesh Node` or to the platform via a remote `Spacemesh https-json gateway`
 - We'd like to use [Semantic UI](https://semantic-ui.com/) for the user interface components and layout
+- The App should be design with internationalization / localization in mind. The first release main language will be English.
