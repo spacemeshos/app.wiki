@@ -12,9 +12,9 @@
 
 4. Sign transactions
   - User needs to unlock his HD wallet using his passphrase to sign transactions
-  - See list of supported transactions for the `POC 1` milestone in the `POC 1` spec
+  - See list of supported transactions for the `MVP1` milestone in the `MVP1` spec
   - Transactions are broadcasted to a connected node API endpoint
-  - For the `POC 1 milestone`, account can always be the first Spacemesh account in the HD wallet.
+  - For the `MVP1 milestone`, account can always be the first Spacemesh account in the HD wallet.
 
 5. Restore HD Wallet from paper wallet backup
 
