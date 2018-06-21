@@ -1,7 +1,7 @@
 ## Spacemesh Wallet
 
-- The wallet apps runs in the context of the `Spacemesh App` in a web browser, natively on a mobile device (iOS or Android), or in the Spacemesh App Electron native cross-platform desktop app.
-- The wallet should be implemented as a node.js app with react-flux-smantic-ui for the front end.
+- The wallet apps runs in the context of the `Spacemesh App` in a web browser, natively on a mobile device (iOS or Android), or in the Spacemesh App native cross-platform (OS X, Windows or Linux) desktop app.
+- We'd like the wallet to be implemented as a node.js app with react-flux-smantic-ui for the front end or with similar equivalent modern universal apps frameworks.
 
 ### Primary Use Cases
 
@@ -81,7 +81,7 @@ Condition: HD wallet and default user account loaded from local wallet store. Ot
 1. User clicks on the transfer coins command
 2. Prompt the user for his HD wallet passphrase
 3. Unlock the HD wallet using the passphrase and can access the user account's private key
-4. Prompt user for amount to transfer and destination account address
+4. Prompt user for amount to transfer and destination account address (or to scan a QR code from another Spacemesh wallet running on another device)
 5. Pack params into `transaction binary format` and sign the payload with the user's private key
 6. Send the transaction to the Spacemesh API via the connected server
 7. Show transaction status (pending / confirmed)
@@ -89,6 +89,9 @@ Condition: HD wallet and default user account loaded from local wallet store. Ot
 ### Misc Features
 - Show a list of all transactions performed by a user
 - Provide button for copying public account address to the clipboard
+- User named and colored wallets
+- Multi languages support
+- Easily display account QR code
 
 ### Terminology
 - `Wallet App` - the Spacemesh Wallet app
@@ -117,11 +120,13 @@ m / 44 / `SM_COIN_TYPE` / account_id / 0 / address_index
 - m/4/SMC/0/0/1 - address 1 of Spacemesh mainnet account 0
 - m/4/SMCT1/1/0/2 - address 2 of Spacemesh testnet1 account 1
 
-### More Info
-- BIP39 Mnemonic code for generating deterministic keys. Read more at the official BIP39 spec
-- BIP32 Hierarchical Deterministic Wallets. Read more at the official BIP32 spec
+### Additional Info
+- BIP39 Mnemonic code for generating deterministic keys and BIP38 paper wallets. Read more at the official BIP38 BIP39 specs
+- BIP32 Hierarchical Deterministic (HD) Wallets. Read more at the official BIP32 spec
 - See the demo at bip32.org
 - BIP44 Multi-Account Hierarchy for Deterministic Wallets. Read more at the official BIP44 spec
+- Keys are never stored in the cloud - only locally on the device, and store is encrypted with a key derived from user provided passphrase
+
 
 ## QR Codes Support
 - Research libs to generate QR code for a Spacemesh public key.
