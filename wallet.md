@@ -1,26 +1,51 @@
 ## Spacemesh Wallet
 
-- The wallet apps runs in the context of the `Spacemesh App` in a web browser, natively on a mobile device, or in the Spacemesh UI Electron native cross-platform desktop app.
-- The wallet should be implemented as a node.js app with react-flow-smantic-ui for the front end.
+- The wallet apps runs in the context of the `Spacemesh App` in a web browser, natively on a mobile device (iOS or Android), or in the Spacemesh App Electron native cross-platform desktop app.
+- The wallet should be implemented as a node.js app with react-flux-smantic-ui for the front end.
 
 ### Primary Use Cases
-1. Create a new user `account` (technically this creates a new HD Wallet and the account is created from one of of the wallet's key pairs). Provide passphrase, write down randomly generated 12 words mnemonic. Save HW Wallet file to store (see design notes below)
 
-2. Obtain a Spacemesh user public address from HW Wallet. This should be the first address generated for th first account (account 0) in the Spacemesh Coin HD Wallet namespace. User needs it to provide a coin-base account for its node
+#### Create a new Wallet
 
-3. Connect to a Spacemesh Node - this node can be a locally running Spacemesh Node with a functional grpc or http-json api endpoint or a remote `Spacemesh https gateway`
+1. User creates a new user `wallet` (technically this creates a new `HD Wallet`. Each new wallet has a `default user account` which is created from the wallet's first address key-pair. User may access additional addresses from the wallet. User may create more than one wallet - each wallet is secured with a different passphrase and a 12 words mnemonic.
 
-4. Sign transactions
-  - User needs to unlock his HD wallet using his passphrase to sign transactions
-  - See list of supported transactions for the `MVP1` milestone in the `MVP1` spec
-  - Transactions are broadcasted to a connected node API endpoint
-  - For the `MVP1 milestone`, account can always be the first Spacemesh account in the HD wallet.
+2. User provides and confirms a passphrase for securing access to the wallet on the device. User is instructed to store the passphrase in a password manager such as 1Password. The wallet is saved to store with a private key derived from the passphrase. Each wallet should be saved to a stand-alone wallet data file. Technically, an `HD Wallet` is created from random seed and the user provided passphrase.
 
-5. Restore HD Wallet from paper wallet backup
+3. Backup wallet (optional) - Display the wallet's randomly generated 12 words mnemonic and instruct user to write them on paper and store in a safe place. User may chose to backup at a later time. We may force user to backup once he has a positive Spacemesh Coin balance in the wallet or even on second app run.
 
-6. Get an account Spacemesh Coins balance
+#### Specify a Spacemesh Node coin-base account
 
-7. Backup HD Wallet data file
+1. User unlocks a wallet using the passphrase or has just created a new wallet.
+
+2. The default user account is presented to the user. The account public key is displayed as well as means to copy it. This is used by the user to set a `coinbase account` for a `Spacemesh Node` from `HD Wallet`. User needs it to provide a coin-base account for its node
+
+#### Connect to the Spacemesh Networks
+
+1. Connect to a Spacemesh Node - this node can be a locally running Spacemesh Node with a functional grpc or http-json api endpoint or a remote `Spacemesh https gateway`
+
+#### Transfer Spacemesh Coin to another account
+1. User inputs the payee account public key, amount to transfer and transaction fee
+2. User confirms the transaction
+3. The transaction is generated, signed and broadcasted to the Spacemesh network via the `Spacemesh API`
+4. The transaction and its receipt is recorded in transaction history so user can access it at a later time
+5. User is notified when the transaction is confirmed by the network
+
+#### Sign Spacemesh Coin Transactions
+
+- To sign transaction, the user needs to unlock an HD wallet using his passphrase
+- See list of supported transactions for the `MVP1` milestone in the `MVP1` spec
+- Transactions are broadcasted to a connected node or remote gateway `Spacemesh API` endpoint
+- The default wallet address key-pair is used as the default wallet account, but advanced users may use additional key-pairs
+
+
+### Restore an HD Wallet from paper backup
+
+### Get an account Spacemesh Coin balance
+
+### Backup HD Wallet data file
+
+### Restore an HD Wallet from a data fil
+
 
 Design notes:
 - Wallet should implement BIP32 (HD Wallet), BIP39 (Paper wallet), BIP39 (Mnemonic backups) and BIP44 (Multi-purpose passphrase protected HD wallet).
@@ -67,8 +92,13 @@ Condition: HD wallet and default user account loaded from local wallet store. Ot
 
 ### Terminology
 - `Wallet App` - the Spacemesh Wallet app
-- `Spacemesh Wallet` - A BIP32 HW Wallet. The `Wallet App` manages access to one ore more wallets. Typical users will only need to use one wallet. Advanced users may require access to additional HW wallets. Each HW Wallet is protected by a passphrase and is recoverable from a Mnemonic passphrase.
+- `Spacemesh Wallet` - `A BIP32 HD Wallet`. The `Wallet App` manages access to one ore more wallets. Typical users will only need to use one wallet. Advanced users may require access to additional HD wallets. Each HD Wallet is protected by a passphrase and is recoverable from a Mnemonic passphrase
 - `Spacemesh Account` - specified by a unique indexed key pair in BIP44 account id, and not identical to `BIP32 accounts`. Each `BIP32 account` contains one ore more `Spacemesh Accounts`.
+- `Default Spacemesh Account` - the key pair at index 0 of a Spacemesh Wallet.
+
+```
+Wallet App -> Wallet -> Accounts -> Default Account (index 0)
+```
 
 ### BIP44 conventions
 
