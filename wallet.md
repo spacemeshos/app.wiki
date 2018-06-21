@@ -71,7 +71,7 @@ Notes
 Condition: HD wallet and default user account loaded from local wallet store. Otherwise, start the first time user experience flow.
 1. Connect to a node on startup (automatically to a local node)
 2. Allow user to connect to a different node or gateway accessible on the network
-3. Display connection state and Spacemesh network id. e.g. Testnet, Mainnet
+3. Display connection state and Spacemesh network id. e.g. testnet, mainnet
 4. Display default user account id (string + barcode)
 5. Display transfer token command to trigger coin transfer feature
 6. Display request Spacemesh Coins command (testnet only)
@@ -115,7 +115,7 @@ m / 44 / `SM_COIN_TYPE` / account_id / 0 / address_index
 #### Examples
 - m/4/SMC/0/0/0 - address 0 of Spacemesh mainnet account 0
 - m/4/SMC/0/0/1 - address 1 of Spacemesh mainnet account 0
-- m/4/SMCT1/1/0/2 - address 2 of Spacemest testnet1 account 1
+- m/4/SMCT1/1/0/2 - address 2 of Spacemesh testnet1 account 1
 
 ### More Info
 - BIP39 Mnemonic code for generating deterministic keys. Read more at the official BIP39 spec
