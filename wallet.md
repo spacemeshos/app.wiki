@@ -1,7 +1,7 @@
 ## Spacemesh Wallet
 
-- The wallet apps runs in the context of the `Spacemesh UI` in a web browser or in the Spacemesh UI Electron native app.
-- The wallet should be implemented as a node.js app with react-redux-smantic-ui for the front end.
+- The wallet apps runs in the context of the `Spacemesh App` in a web browser, natively on a mobile device, or in the Spacemesh UI Electron native cross-platform desktop app.
+- The wallet should be implemented as a node.js app with react-flow-smantic-ui for the front end.
 
 ### Primary Use Cases
 1. Create a new user `account` (technically this creates a new HD Wallet and the account is created from one of of the wallet's key pairs). Provide passphrase, write down randomly generated 12 words mnemonic. Save HW Wallet file to store (see design notes below)
