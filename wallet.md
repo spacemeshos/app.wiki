@@ -50,22 +50,25 @@
 Design notes:
 - Wallet should implement BIP32 (HD Wallet), BIP39 (Paper wallet), BIP39 (Mnemonic backups) and BIP44 (Multi-purpose passphrase protected HD wallet).
 - See account file format spec in [Accounts](https://github.com/spacemeshos/go-spacemesh/wiki/node)
-- We need to registercoin ID for Spacemesh Coin (SMC) and for each testnet Spacemesh Coin (SMCT1, SMCT2, etc...) See [BIP44](https://github.com/bitcoin/bips/blob/master/bip-0044.mediawiki) and [BIP44 LIST](https://github.com/satoshilabs/slips/blob/master/slip-0044.md)
+- We need to register coin ID for Spacemesh Coin (SMC) and for each testnet Spacemesh Coin (SMCT1, SMCT2, etc...) See [BIP44](https://github.com/bitcoin/bips/blob/master/bip-0044.mediawiki) and [BIP44 LIST](https://github.com/satoshilabs/slips/blob/master/slip-0044.md)
 - TODO: Specify Wallet Web UI and interactive users flow.
 
 - Wallet need to manage multiple HD wallets instances so user can switch between different wallets (mainent milestone only).
 
-### First time user experience flow
+----
+
+### First time user experience
 1. On startup, start new HD wallet flow...
 2. Prompt user for a passphrase he needs to store in password locker. Text input + Config.
 3. Generate a mnemonic seed from secure local RNG and display to user (English only or support multiple languages)
 4. Prompt user to write down the seed and consider prompting for confirmation. e.g. user needs to type 'I wrote it down'.
-5. Display HD Wallet main Spacemesh account to user and instruct him to use it as coinbase in his node.
+5. Display HD Wallet main Spacemesh account to user and instruct him to use it as coinbase in his `Spacemesh Node`.
 6. Save key-pair index to storage as default wallet user account (allows user to switch accounts by picking new pairs from the HD Wallet)
 
 Notes
-- Optional - Name Wallet (My Spacemesh Wallet)
-- Optional - Name Account (My Spacemesh User Account)
+- Optional - Name Wallet (`My Spacemesh Wallet`)
+- Optional - Skin Wallet (`default skin`)
+- Optional - Name Account (`My User Account`)
 
 ### On-going use - startup flow
 Condition: HD wallet and default user account loaded from local wallet store. Otherwise, start the first time user experience flow.
@@ -77,7 +80,7 @@ Condition: HD wallet and default user account loaded from local wallet store. Ot
 6. Display request Spacemesh Coins command (testnet only)
 7. Display command to create a new HD wallet (advanced)
 
-### Transfer Coins flow
+### Transfer coins flow
 1. User clicks on the transfer coins command
 2. Prompt the user for his HD wallet passphrase
 3. Unlock the HD wallet using the passphrase and can access the user account's private key
