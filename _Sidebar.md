@@ -4,4 +4,4 @@
 
 [Wallet Visual Design](https://github.com/spacemeshos/app/wiki/wallet-visual-design)
 
-[Wallet Paper Backup](https://github.com/spacemeshos/app/wiki/Paper-Backup)
+[Wallet Paper Backup](https://github.com/spacemeshos/app/wiki/Wallet-paper-backup)
