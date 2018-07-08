@@ -27,3 +27,8 @@ Clicking on it should display the `Spacemesh Wallet` main screen
 
 ### Dashboard Button
 Clocking on it should access the `Spacemesh Dashboard` main screen
+
+## Startup experience
+- On first run, app should try to connect to a local Spacemesh Node. On failure, it should connect to the Spacemesh network using the remote https gateway.
+- On future runs, app should attempt to connect to the same source it was connected to in the previous session
+- On connection error, app should display the error and prompt the user to choose how to connect. e.g. to a local node or to a remote gateway

@@ -1,4 +1,4 @@
-## Spacemesh Wallet
+## Spacemesh Wallet Requirements
 
 - The wallet apps runs in the context of the `Spacemesh App` in a web browser, natively on a mobile device (iOS or Android), or in the Spacemesh App native cross-platform (OS X, Windows or Linux) desktop app.
 
