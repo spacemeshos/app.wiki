@@ -132,9 +132,9 @@ m / 44 / `SM_COIN_TYPE` / account_id / 0 / address_index
 - The default address for a new account is the address in index 0
 
 #### Examples
-- m/4/SMC/0/0/0 - address 0 of Spacemesh mainnet account 0
-- m/4/SMC/0/0/1 - address 1 of Spacemesh mainnet account 0
-- m/4/SMCT1/1/0/2 - address 2 of Spacemesh testnet1 account 1
+- m/44/SMC/0/0/0 - address 0 of Spacemesh mainnet account 0
+- m/44/SMC/0/0/1 - address 1 of Spacemesh mainnet account 0
+- m/44/SMCT1/1/0/2 - address 2 of Spacemesh testnet1 account 1
 
 ### Additional Info
 - BIP39 Mnemonic code for generating deterministic keys and BIP38 paper wallets. Read more at the official BIP38 BIP39 specs
