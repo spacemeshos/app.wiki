@@ -1,6 +1,6 @@
 ## Design Guides
 
-[Home Screen](https://github.com/spacemeshos/app/wiki/App-Home---Visual-Design)
+[Home Screen](https://github.com/spacemeshos/app/wiki/Home-screen)
 
 [Wallet Visual Design](https://github.com/spacemeshos/app/wiki/wallet-visual-design)
 
