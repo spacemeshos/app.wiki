@@ -132,3 +132,6 @@ m / 44 / `SM_COIN_TYPE` / account_id / 0 / address_index
 
 ## QR Codes Support
 - Research libs to generate QR code for a Spacemesh public key.
+
+## Visual design
+- [Here](https://github.com/spacemeshos/app/wiki/wallet-visual-design)
