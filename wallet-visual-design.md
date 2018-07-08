@@ -41,3 +41,5 @@ When the wallet is accessed by a user for the first time on a platform, the app 
 - `Pay button` - Enables user to transfer `Spacemesh Coins` to another account. Clicking on this button should trigger the `Payment use case` interaction.
 - `Get coins button` - Access testnet faucet (tap) when connected to a testnet, and instructions on how to get paid in `Spacemesh Coins` when connected to a mainnet. On mobile native this should include a method to scan a Spacemesh address barcode using the mobile phone's camera.
 - `Applets button` - Access `Spacemesh Apps` (smart contracts) and `Spacemesh Tokens` features. Clicking on it should enable the user to interact with smart contracts and tokens.
+
+---
