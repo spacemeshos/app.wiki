@@ -105,6 +105,20 @@ Condition: HD wallet and default user account loaded from local wallet store. Ot
 Wallet App -> Wallet -> Accounts -> Default Account (index 0)
 ```
 
+### Tech notes
+- We use [BIP39](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki) to generate a 12 words mnemonic from a random seed
+- We use a user-provided passphrase which is used to create a derived key that is harder to brute-force regardless of user's passphrase strength. See 'From Mnemonic to Seed' in BIP39.
+- An HD Wallet data file stores the seed encrypted with the derived key. To access the private seed (and the wallet addresses and 12 words mnemonic code) user must provide his passphrase and have access to the wallet's data file
+- User can recreate the data file in case he / she lost hte passphrase using the 12 words mnemonic from a paper backup
+
+```
+Random Seed (32 bits) -> 12 words Mnemonic -> BIP32 Root Key -> BIP44 HD Wallet
+```
+
+```
+User passphrase -> KDF -> Decrypt Random Seed (32 bits) from wallet file -> Access BIP44 HD Wallet or 12 words mnemonic
+```
+
 ### BIP44 conventions
 
 ```
