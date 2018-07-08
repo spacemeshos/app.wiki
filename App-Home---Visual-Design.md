@@ -1,2 +1,29 @@
+## Overview
+The App includes a view that enables the user to access all main app components. Currently wallet and dashboard.
 
+## Rough Mock
 ![](https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/app_home.png)
+
+## Visual Components
+### Top Bar
+The top bar (green in the mock) is consistent across all app screens.
+
+### Home Button
+Provides easy access to the App Home (this screen) from any screen
+
+### Network Identity & Status
+- Includes display of the current network name. e.g. `Spacemesh Mainnet` or `Spacemesh TestNet 1`
+- Includes display of the current network connection status (to a local Spacemesh Node or to a Spacemesh remote network gateway) - this is the green circle in the mock
+- Clicking anywhere on this area should allow the user to switch between Spacemesh networks, e.g. mainent, testnet1, testnet2
+
+### Help button
+Clicking on it should display help for the currently displayed screen and the Top Bar commands
+
+### Settings buttons
+Clicking on it should display the app general settings screen
+
+### Wallet Button
+Clicking on it should display the `Spacemesh Wallet` main screen
+
+### Dashboard Button
+Clocking on it should access the `Spacemesh Dashboard` main screen
