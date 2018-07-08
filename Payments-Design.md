@@ -1,10 +1,10 @@
-## Step 1 - Payee Address
+## Step 1 - Payee Info
 
 User initiates the interaction by clicking the `Pay` button in the main wallet UI. The account displayed in the wallet (default to the HD wallet key-pair at index 0) will be used as the payer account. User needs to specify the payee (coins receiver) Spacemesh account id (public key). There are 4 main ways to specify this address:
 
-1. Paste address from clipboard
+1. Paste an address from clipboard
 2. Scan an address QR code
-3. Specify an address from `Contacts` - user's Spacemesh address book
+3. Select an address from `Contacts` - user's Spacemesh address book
 4. Type an address - JIC as a fallback method
 
 ### Rough Mock
@@ -27,16 +27,35 @@ User needs to specify the `Spacemesh Coins` amount to transfer to the payee as w
 ![](https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/wallet_pay_2.png)
 
 ### Visual Elements
-
+- Amount field - specify payment amount in `Spacemesh Coins`
+- Fiat value estimate field - displays the estimated fiat value of the payment in a legacy currency, e.g. USD
+- Fee field - specify fee in `Spacemesh Cents`
+- Fee fiat value estimate field - displays the estimated fee fiat value in a legacy currency
+- Help button - display help topics for this screen
+- Back button - go back to step 1
+- Next button - confirm the transaction (proceed to step 3)
 ---
 
-
-## Step 3 - Transaction User Confirmation
+## Step 3 - User Confirmation
 
 ![](https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/wallet_pay_3.png)
 
+User reviews the transaction data (payee address, amount and fee) and clicks on `Execute` to execute the transaction or `back` to go back to the previous screen (transaction details)
+
 ---
 
-## Step 4- Transaction Network Confirmation
+## Step 4 - Transaction Network Confirmation
 
 ![](https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/wallet_pay_4.png)
+
+This screen displays the transaction status which can be one of:
+1. Submitting transaction to the network...
+2. Submitted to the network
+3. Error - failed to submit transaction to the network (network error, node error or gateway error)
+
+Once the transaction was submitted, the screen displays an URL to track the pending transaction status.
+
+### Available Commands
+- A `Copy` button copies the tracking URL. User can get transaction info using the url on the Spacemesh network stats web site
+- `Save to Contacts` - prompt to add payee to contacts if he's not already a contact. Clicking this button prompts user to enter the contact's name and adds the payee address to the wallet's address book
+- `Done` button - end the interaction and go back to the main wallet screen
