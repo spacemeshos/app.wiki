@@ -7,7 +7,6 @@ Users interact with Spacemesh primary via `The Spacemesh APP`. The App include 2
 - The main design concept is to share all app logic components and APIs between all platforms (e.g. Jscript modules + Flux). This is a similar to the Slack software architecture
 - The App should be primarily coded in Typescript for type safety and modern syntax 
 - The App should utilize the `Spacemesh API` via a Spacemesh gRPC server to connect to a local `Spacemesh Node` or to a remote node (or nodes pool) via a remote `Spacemesh https-json gateway`
-- We'd like to use Bootstrap for the web-based user interface components and layout
 - The App should be design with internationalization / localization in mind. The first release main language will be English
 - The App main UI enables the user to switch between its main components (currently dashboard and wallet) while each component provides its own UI and UX
 
