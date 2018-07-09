@@ -59,3 +59,4 @@ Once the transaction was submitted, the screen displays an URL to track the pend
 - A `Copy` button copies the tracking URL. User can get transaction info using the url on the Spacemesh network stats web site
 - `Save to Contacts` - prompt to add payee to contacts if he's not already a contact. Clicking this button prompts user to enter the contact's name and adds the payee address to the wallet's address book
 - `Done` button - end the interaction and go back to the main wallet screen
+- Transaction is automatically added to transactions log for this wallet and is accessible at a later time for the user
