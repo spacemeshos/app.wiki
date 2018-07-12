@@ -15,3 +15,6 @@ Note that we work using open design methods - where all design work is done in t
 ## Visual Design Guides
 - [Wallet](https://github.com/spacemeshos/app/wiki/wallet-visual-design)
 - [Home Screen](https://github.com/spacemeshos/app/wiki/App-Home---Visual-Design)
+
+## Related Projects
+- [Cosmos UI](https://blog.cosmos.network/cosmos-ui-release-b841e3afc352)
