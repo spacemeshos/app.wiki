@@ -12,6 +12,17 @@ Users interact with Spacemesh primary via `The Spacemesh APP`. The App include 2
 
 Note that we work using open design methods - where all design work is done in the open, therefore things are a bit in flux and this project is under heavy active development. We will start with funded Gitcoin issues once the design matures. Contact us if you'd like to contribute to the visual design process.
 
+## App Architecture and Supported Platforms
+The app is built on top of the [cosmic app seed](https://gitter.im/spacemesh-os/cosmic) so most of the UI code and all the app logic code and support services can be shared between all runtime platforms. We'd like to add platform specific customizations such as FaceID support for iPhoneX devices on a per-platform basis. Generally, the app should have 2 main UI modes - mobile for mobile class screens and desktop for tablets, desktop app display and desktop web display. On mobile, only the native apps will be supported as mobile web browsers are still clunky and provide a sub-par experience compared to mobile native apps. The web version can be desktop screen sizes only.
+
+### Desktop Class Screens
+- Web app
+- Electron natively packaged app for Windows, Linux and OS X platforms.
+
+### Mobile Class Screens
+- Native iOS and Android Apps
+
+
 ## Visual Design Guides
 - [Wallet](https://github.com/spacemeshos/app/wiki/wallet-visual-design)
 - [Home Screen](https://github.com/spacemeshos/app/wiki/App-Home---Visual-Design)
