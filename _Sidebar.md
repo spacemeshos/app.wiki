@@ -6,4 +6,4 @@
 
 [Wallet Paper Backup](https://github.com/spacemeshos/app/wiki/Wallet-paper-backup)
 
-[Payments](https://github.com/spacemeshos/app/wiki/Payments-Design)
+[Payments](https://github.com/spacemeshos/app/wiki/Payments-Interaction-Design)
