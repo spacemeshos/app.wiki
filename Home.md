@@ -23,9 +23,10 @@ The app is built on top of the [cosmic app seed](https://gitter.im/spacemesh-os/
 - Native iOS and Android Apps
 
 
-## Visual Design Guides
-- [Wallet](https://github.com/spacemeshos/app/wiki/wallet-visual-design)
-- [Home Screen](https://github.com/spacemeshos/app/wiki/Home-screen)
+## Interaction Design Guides
+- [Wallet Interactions](https://github.com/spacemeshos/app/wiki/wallet-interactions-design)
+- [Payments ](https://github.com/spacemeshos/app/wiki/payments-interaction-desgin)
+- [Wallet Paper Backup](https://github.com/spacemeshos/app/wiki/Wallet-paper-backup.md)
 
 ## Related Projects
-- [Cosmos UI](https://blog.cosmos.network/cosmos-ui-release-b841e3afc352)
+- [Cosmos App Seed](https://blog.cosmos.network/cosmos-ui-release-b841e3afc352)

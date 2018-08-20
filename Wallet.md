@@ -1,26 +1,60 @@
-## Spacemesh Wallet Use Cases and Requirements
+## Spacemesh Wallet Terminology, Use Cases and Requirements
 
 - The wallet apps runs in the context of the `Spacemesh App` in a web browser, natively on a mobile device (iOS or Android), or in the Spacemesh App native cross-platform (OS X, Windows or Linux) desktop app.
+
+### Terminology
+
+- `Wallet` - passphrase/pin protected with optional paper backup phrazes. Contains one or more accounts. Has a friendly display name. Has a backup-able individual data file.
+- `Network` - mainnet, testnet1, testnet2, etc… identified by an id.
+- `Account` - A crypto key-pair.  Account address is its public key. Private key is only accessible to account owner (after unlocking the account’s wallet). Each account is associated with one specific network only. Has a friendly display name. Each account belongs to a specific wallet.
+
+- Wallet -> NetworkId -> AccountId
 
 ### Primary Use Cases
 
 #### Create a new Wallet
 
-1. User creates a new user `wallet` (technically this creates a new `HD Wallet`. Each new wallet has a `default user account` which is created from the wallet's first address key-pair. User may access additional addresses from the wallet. User may create more than one wallet - each wallet is secured with a different passphrase and a 12 words mnemonic.
+1. User creates a new user `wallet`.
 
-2. User provides and confirms a passphrase for securing access to the wallet on the device. User is instructed to store the passphrase in a password manager such as 1Password. The wallet is saved to store with a private key derived from the passphrase. Each wallet should be saved to a stand-alone wallet data file. Technically, an `HD Wallet` is created from random seed and the user provided passphrase.
+    - Technically a new `BIP32 HD Wallet` is created
+    - Each new wallet has a `default user account` which is created from the wallet's first address key-pair (at BIP32 account 0)
+    - User may create additional accounts in the wallet per network id
+    - User may create more than one wallet - each wallet is secured with a different passphrase and a 12 words mnemonic for paper backup purposes
+    - Note that it is likely that the vast majority of users will only need 1 wallet with 1 account and will never need to create additional accounts or wallets
 
-3. Backup wallet (optional) - Display the wallet's randomly generated 12 words mnemonic and instruct user to write them on paper and store in a safe place. User may chose to backup at a later time. We may force user to backup once he has a positive Spacemesh Coin balance in the wallet or even on second app run.
 
-#### Specify a Spacemesh Node coin-base account
+2. User provides and confirms a passphrase for securing access to the wallet on the device.
 
-1. User unlocks a wallet using the passphrase or has just created a new wallet.
+    - User is instructed to store the passphrase in a password manager such as 1Password.
+    - The wallet is saved to store with a private key derived from the passphrase using a key derivation algorithm
+    - Each wallet should be saved to a stand-alone wallet data file
+    - Technically, an `HD Wallet` is created from a random generated seed and the user provided passphrase
+    - Alternatively, user can use a biometric authentication method instead of a passphrase. e.g. FaceId on iPHone X or newer, and TouchID on new Macbook pro devices
 
-2. The default user account is presented to the user. The account public key is displayed as well as means to copy it. This is used by the user to set a `coinbase account` for a `Spacemesh Node` from `HD Wallet`. User needs it to provide a coin-base account for its node
 
-#### Connect to the Spacemesh Networks
+3. Backup wallet (optional)
+    - Display the wallet's randomly generated 12 words mnemonic and instruct user to write them on paper and store in a safe place. User may chose to backup at a later time
+    - We may force user to backup once he has a positive Spacemesh Coin balance in the wallet or even on second app run
 
-1. Connect to a Spacemesh Node - this node can be a locally running Spacemesh Node with a functional grpc or http-json api endpoint or a remote `Spacemesh https gateway`
+#### Specify a Spacemesh Node coinbase account
+
+1. User unlocks a wallet using the passphrase (or bio auth) or has just created a new wallet
+
+2. The default user account is presented to the user
+
+    - The account public key is displayed as well as means to copy it
+    - This is used by the user to set a `coinbase account` for a `Spacemesh Node` from `HD Wallet`
+    - User needs it to provide a coinbase account for its Spacemesh full p2p node
+
+#### Connect to the Spacemesh Network
+
+1. Connect to a Spacemesh Node - this node can be a locally running Spacemesh Node with a functional grpc or http-json api endpoint or to a remote `Spacemesh https gateway`
+
+    - By default, the wallet attempts to connect to a locally running Spacemesh Node
+    - If this fails, wallet attempts to connect via the gateway to the network
+    - If this fails then wallet prompts the user for the gateway (or node) api network address
+    - User can change between
+    - Each endpoints provide the network id. e.g. a local node may be on testnet or mainnet. A gateway may be serving the api for the mainnet
 
 #### Transfer Spacemesh Coin to another account
 1. User inputs the payee account public key, amount to transfer and transaction fee
@@ -43,7 +77,7 @@
 
 ### Backup HD Wallet data file
 
-### Restore an HD Wallet from a data fil
+### Restore an HD Wallet from a data file
 
 
 Design notes:
@@ -106,10 +140,16 @@ Wallet App -> Wallet -> Accounts -> Default Account (index 0)
 ```
 
 ### Tech notes
-- We use [BIP39](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki) to generate a 12 words mnemonic from a random seed
-- We use a user-provided passphrase which is used to create a derived key that is harder to brute-force regardless of user's passphrase strength. See 'From Mnemonic to Seed' in BIP39.
+
+#### Passphrases and Paper Backups
+
+- We use [BIP39](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki) for 12 words mnemonic from a random seed generation for purposes of paper backups
+
+- We use a user-provided passphrase to create a derived key that is harder to brute-force regardless of user's passphrase strength. See 'From Mnemonic to Seed' in BIP39
+
 - An HD Wallet data file stores the seed encrypted with the derived key. To access the private seed (and the wallet addresses and 12 words mnemonic code) user must provide his passphrase and have access to the wallet's data file
-- User can recreate the data file in case he / she lost hte passphrase using the 12 words mnemonic from a paper backup
+
+- User can recreate the data file in case he or she lost the passphrase using the 12 words mnemonic from a paper backup
 
 ```
 Random Seed (32 bits) -> 12 words Mnemonic -> BIP32 Root Key -> BIP44 HD Wallet
@@ -119,29 +159,33 @@ Random Seed (32 bits) -> 12 words Mnemonic -> BIP32 Root Key -> BIP44 HD Wallet
 User passphrase -> KDF -> Decrypt Random Seed (32 bits) from wallet file -> Access BIP44 HD Wallet or 12 words mnemonic
 ```
 
-### BIP44 conventions
+#### BIP32 Considerations
 
-```
-m / 44 / `SM_COIN_TYPE` / account_id / 0 / address_index
-```
+A Spacemesh wallet is a `BIP44 HD Wallet` with the following path rules:
 
-- m / 44 are hard-coded constants per BIP 44
-- change entry (one before last) is constant 0
-- SM_COIN_TYPE - registered Spacemesh coin type - note that this includes the notion of the network id. e.g. SMC for mainnet, SMCT1 for testnet 1, SMCT2 for testnet 2, etc...
-- default value for account id is 0. Non-0 account ids is an advanced feature.
-- The default address for a new account is the address in index 0
+`m / 44 / NetId / account / change / address[i]`
 
-#### Examples
-- m/44/SMC/0/0/0 - address 0 of Spacemesh mainnet account 0
-- m/44/SMC/0/0/1 - address 1 of Spacemesh mainnet account 0
-- m/44/SMCT1/1/0/2 - address 2 of Spacemesh testnet1 account 1
+- `m` and `44` - BIP32 constants
+- `NetId` - one of the Spacemesh networks, e.g. MainNet, TestNet1, TestNet2, etc...
+- `change` - 0 constant (not applicable to Spacemesh Coins)
+- `account` - 0 constant - for now. May change in the future.
+- `address[i] - addresses key pairs array.
+
+Note that Spacemesh accounts are technically BIP32 address pairs and the default wallet account is address[0] and the we don't use the BIP32 accounts feature. Accounts is always constant 0 in a Spacemesh wallet. This may change in the future to support more advanced use cases (mainly multiple sub-wallets, each with its own accounts, in one wallet).
+
+So, we use BIP44 with only account 0 and what we communicate to users as accounts are actually BIP44 addresses.
+
+Examples:
+`m/44/665/0/0/address[0]` - the default account for Spacemesh mainnet (netId 665).
+`m/44/666/0/0/address[0]` - the default account for Spacemesh testnet1 (netId 666).
+`m/44/666/0/0/address[1]` - Second account for Spacemesh testnet1 (netId 666).
 
 ### Additional Info
 - BIP39 Mnemonic code for generating deterministic keys and BIP38 paper wallets. Read more at the official BIP38 BIP39 specs
 - BIP32 Hierarchical Deterministic (HD) Wallets. Read more at the official BIP32 spec
 - See the demo at bip32.org
 - BIP44 Multi-Account Hierarchy for Deterministic Wallets. Read more at the official BIP44 spec
-- Keys are never stored in the cloud - only locally on the device, and store is encrypted with a key derived from user provided passphrase
+- Keys are never stored in the cloud - only locally on the device, and store is encrypted with a key derived from user provided passphrase (or bio auth measure)
 
 
 ## QR Codes Support

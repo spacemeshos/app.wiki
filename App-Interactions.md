@@ -1,8 +1,13 @@
 ## Overview
 The App includes a view that enables the user to access all main app components. Currently wallet and dashboard.
 
-## Rough Mock
-![](https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/app_home.png)
+## Desktop Design Concept
+- add mock Here
+
+## Mobile Design Concept
+- add mock here
+
+----
 
 ## Visual Components
 ### Top Bar
