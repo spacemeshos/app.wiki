@@ -7,8 +7,7 @@
 - `Wallet` - passphrase/pin protected with optional paper backup phrazes. Contains one or more accounts. Has a friendly display name. Has a backup-able individual data file.
 - `Network` - mainnet, testnet1, testnet2, etc… identified by an id.
 - `Account` - A crypto key-pair.  Account address is its public key. Private key is only accessible to account owner (after unlocking the account’s wallet). Each account is associated with one specific network only. Has a friendly display name. Each account belongs to a specific wallet.
-
-- Wallet -> NetworkId -> AccountId
+- Conceptual hierarchy: Wallet -> NetworkId -> AccountId
 
 ### Primary Use Cases
 
@@ -16,52 +15,58 @@
 
 1. User creates a new user `wallet`.
 
-    - Technically a new `BIP44 HD Wallet` is created for each wallet
-    - Each new wallet has a `default user account` which is created from the wallet's first address key-pair (at BIP32 account 0)
-    - User may create additional accounts in the wallet per network id
-    - User may create more than one wallet - each wallet is secured with a different passphrase and a 12 words mnemonic for paper backup purposes
-    - Note that it is likely that the vast majority of users will only need 1 wallet with 1 account and will never need to create additional accounts or wallets
+    - Technically a new `BIP44 HD Wallet` is created for each new wallet
+    - Each new wallet has a `default user account` which is created from the wallet's first address key-pair (at BIP44 account 0)
+    - User may create additional accounts in the wallet for the wallet's network id
+    - User may create more than one wallet - each wallet is secured with a different passphrase and optionally with a 12 words mnemonic for paper backups
+    - Each wallet is associated with a specific network id. e.g. mainnet, testnet1, etc... To work with multiple networks, user is expected to switch between wallets
+    - Note that it is likely that the vast majority of users will only need 1 wallet with 1 account and will never need to create additional accounts or wallets or to switch from the mainnet
+    - We are likely to automate this step in the UX for the first time user experience. So when a new user opens the app for the first time, a new wallet on mainent is automatically created and the interaction starts from the next step
 
+2. User provides and confirms a passphrase for securing access to the wallet on his or her device.
 
-2. User provides and confirms a passphrase for securing access to the wallet on the device.
-
-    - User is instructed to store the passphrase in a password manager such as 1Password.
-    - The wallet is saved to store with a private key derived from the passphrase using a key derivation algorithm
-    - Each wallet should be saved to a stand-alone wallet data file
-    - Technically, an `HD Wallet` is created from a random generated seed and the user provided passphrase
-    - Alternatively, user can use a biometric authentication method instead of a passphrase. e.g. FaceId on iPHone X or newer, and TouchID on new Macbook pro devices
-
+    - User is strongly encouraged to store the passphrase in a password manager such as 1Password
+    - The wallet is saved to local storage with a private key derived from the passphrase using a key derivation algorithm (to mitigate brute force attacks against wallet files)
+    - Each wallet should be saved to a stand-alone wallet data file so the user can backup each wallet individually
+    - Technically, an `HD Wallet` is created from a random generated BIP32 specified seed and the user provided passphrase
+    - Alternatively, user can use a biometric authentication method instead of a passphrase. e.g. FaceId on iPHone X or newer, and TouchID on new Macbook Pro devices
 
 3. Backup wallet (optional)
     - Display the wallet's randomly generated 12 words mnemonic and instruct user to write them on paper and store in a safe place. User may chose to backup at a later time
-    - We may force user to backup once he has a positive Spacemesh Coin balance in the wallet or even on second app run
+    - We may force user user to backup once he or she has a minimum Spacemesh Coin balance in the wallet or even on the second app run before allowing him or her to transact
 
 #### Specify a Spacemesh Node coinbase account
 
-1. User unlocks a wallet using the passphrase (or bio auth) or has just created a new wallet
+1. User unlocks a wallet using the passphrase (or bio auth) or has just created a new wallet (first app run)
 
-2. The default user account is presented to the user
+2. The default user account is presented (account at index 0 for the wallet)
 
+    - User needs it to provide a coinbase account for its Spacemesh full p2p node as part of the node setup
     - The account public key is displayed as well as means to copy it
-    - This is used by the user to set a `coinbase account` for a `Spacemesh Node` from `HD Wallet`
-    - User needs it to provide a coinbase account for its Spacemesh full p2p node
+    - This is used by the user to set a `coinbase account` for a `Spacemesh Node`
 
 #### Connect to the Spacemesh Network
 
 1. Connect to a Spacemesh Node - this node can be a locally running Spacemesh Node with a functional grpc or http-json api endpoint or to a remote `Spacemesh https gateway`
 
+    - there are 2 params: the network gateway and the network id. e.g. User may connect to testnet1 via a publicly available gateway or via a local node configured to run on testnet1
+    - Each wallet release will have a default hard-coded network id. e.g. for the testnet milestone, wallet will be configured to connect to the testnet. For the mainnet launch, wallet will be configured to connect to the mainent by default and developers will be able to switch to a testnet for testing purposes
     - By default, the wallet attempts to connect to a locally running Spacemesh Node
-    - If this fails, wallet attempts to connect via the gateway to the network
+    - If this fails, the wallet attempts to connect via the gateway to the network
     - If this fails then wallet prompts the user for the gateway (or node) api network address
-    - User can change between
-    - Each endpoints provide the network id. e.g. a local node may be on testnet or mainnet. A gateway may be serving the api for the mainnet
+    - User can change between networks and endpoints
+    - Each endpoints provide the network id it supports. e.g. a local node may be on testnet1 or mainnet. A gateway may be serving the api for the mainnet
+
+    - This is an advanced feature as regular users will only ever need to connect to mainnet
+    - Validators will likely want to connect to their locally running full node
+    - Users who don't run full nodes will want to connect to the gateway
 
 #### Transfer Spacemesh Coin to another account
-1. User inputs the payee account public key, amount to transfer and transaction fee
+1. User inputs the payee account address (public key), amount to transfer and the transaction fee (auto computed using default gas price and only an issue once the network is at full transactional capacity. While the network growth, fee will be set to a very low amount just to mitigate spam attacks and users won't need to modify a gas price)
 2. User confirms the transaction
-3. The transaction is generated, signed and broadcasted to the Spacemesh network via the `Spacemesh API`
-4. The transaction and its receipt is recorded in transaction history so user can access it at a later time
-5. User is notified when the transaction is confirmed by the network
+3. The transaction is generated, signed and broadcasted to the Spacemesh network via the connected Spacemesh API endpoint (gateway, localhost, etc...)
+4. The transaction and its receipt is recorded in the wallet's `transaction log` so the user can access it at a later time, check transaction status and resubmit failed transactions
+5. User is notified when the transaction is confirmed by the network (most likely using the wallet's runtime platform notification capabiliteis)
 
 #### Sign Spacemesh Coin Transactions
 
