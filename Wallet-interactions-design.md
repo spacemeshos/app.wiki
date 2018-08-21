@@ -1,0 +1,45 @@
+## First Time User Experience
+When the wallet is accessed by a user for the first time on a platform, the app should create a new `HD Wallet` for the user based on user-provided passphrase.
+
+### First Time UX Screen Mock
+
+![](https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/first_time_ux.png)
+
+#### Interaction Design
+- User is prompted to enter a passphrase and click `done` - this is the happy case
+- The App recommends the user to secure his / her passphrase in a password manager
+- User who wishes to import a wallet from paper backup or a file can access this functionality via the wallet's `settings button`
+- User can click on help to get support text about the interactions in the screen
+- Clicking on `done` displays the `Passphrase Confirmation Screen`
+
+---
+
+#### Passphrase Confirmation Screen Mock
+
+![](https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/wallet_first_time.png)
+
+#### Interaction Design
+- User is prompted to confirm his password and click `done`
+- User can `start over` in case he didn't memorize / saved his passphrase in a password manager
+- Clicking `Done` displays the wallet's `main screen`
+
+---
+
+#### Wallet Main Screen Mock
+
+![](https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/wallet.png)
+
+#### Visual Elements and Interaction Design
+- `Wallet name` - Displays a user-friendly wallet name. With a reasonable default unique name. Clicking on the name should allow user to rename the wallet
+- `Wallet address` - Displays the public key of the first address for this HD Wallet (default address). Clicking on the address should display the full address and copy it to memory
+- `Copy address button` - Enables user to copy public address to clipboard. Clicking on it should copy the current displayed address to clipboard
+- `QR Code button` - Enables user to display the displayed address QR code. Clicking on it should display a large QR code image designed to be scanned by a mobile Spacemesh wallet or to be copied and shared.
+- `Help button` - Enables user to access screen support / help topics. Clicking on this button should display help topic for each screen visual element and interactive feature
+- `Settings button` - Enables user to access the wallet's settings. All wallet options should be accessible via the settings screen
+- `Spacemesh Coins balance` - Displays the `Spacemesh Coin` balance of the displayed address and the estimated Fiat value based on a fiat value oracle
+- `Warning area` - Displays warning based on wallet's state such as the case where the user didn't create a `paper backup` for the wallet
+- `Pay button` - Enables user to transfer `Spacemesh Coins` to another account. Clicking on this button should trigger the `Payment use case` interaction
+- `Get coins button` - Access testnet faucet (tap) when connected to a testnet, and instructions on how to get paid in `Spacemesh Coins` when connected to a mainnet. On mobile native this should include a method to scan a Spacemesh address QR codes using the mobile phone's camera
+- `Applets button` - Access `Spacemesh Apps` (smart contracts) and `Spacemesh Tokens` features. Clicking on it should enable the user to interact with smart contracts and tokens
+
+---

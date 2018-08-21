@@ -1,6 +1,6 @@
 ## Spacemesh Wallet Terminology, Use Cases and Requirements
 
-- The wallet apps runs in the context of the `Spacemesh App` in a web browser, natively on a mobile device (iOS or Android), or in the Spacemesh App native cross-platform (OS X, Windows or Linux) desktop app.
+- The wallet app runs in the context of the `Spacemesh App` in a web browser, natively on a mobile device (iOS or Android), or in the Spacemesh App native cross-platform (OS X, Windows or Linux) desktop app.
 
 ### Terminology
 
@@ -16,7 +16,7 @@
 
 1. User creates a new user `wallet`.
 
-    - Technically a new `BIP32 HD Wallet` is created
+    - Technically a new `BIP44 HD Wallet` is created for each wallet
     - Each new wallet has a `default user account` which is created from the wallet's first address key-pair (at BIP32 account 0)
     - User may create additional accounts in the wallet per network id
     - User may create more than one wallet - each wallet is secured with a different passphrase and a 12 words mnemonic for paper backup purposes
@@ -131,17 +131,17 @@ Condition: HD wallet and default user account loaded from local wallet store. Ot
 
 ### Terminology
 - `Wallet App` - the Spacemesh Wallet app
-- `Spacemesh Wallet` - `A BIP32 HD Wallet`. The `Wallet App` manages access to one ore more wallets. Typical users will only need to use one wallet. Advanced users may require access to additional HD wallets. Each HD Wallet is protected by a passphrase and is recoverable from a Mnemonic passphrase
-- `Spacemesh Account` - specified by a unique indexed key pair in BIP44 account id, and not identical to `BIP32 accounts`. Each `BIP32 account` contains one ore more `Spacemesh Accounts`.
+- `Spacemesh Wallet` - `A BIP44 HD Wallet`. The `Wallet App` manages access to one ore more wallets. Typical users will only need to use one wallet. Advanced users may require access to additional HD wallets. Each HD Wallet is protected by a passphrase and is recoverable from a Mnemonic passphrase
+- `Spacemesh Account` - specified by a unique indexed key pair in BIP44 account id 0, and not identical to `BIP44 accounts`. Each `BIP44 account` contains one ore more `Spacemesh Accounts`. So, for a Spacemesh Wallet, the BIP44 account id is always 0 and BIP addresses are referred to as accounts.
 - `Default Spacemesh Account` - the key pair at index 0 of a Spacemesh Wallet.
 
 ```
-Wallet App -> Wallet -> Accounts -> Default Account (index 0)
+Wallet App -> Wallet -> Accounts -> Default Account (key pair at index 0)
 ```
 
 ### Tech notes
 
-#### Passphrases and Paper Backups
+#### Pass-phrases and Paper Backups
 
 - We use [BIP39](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki) for 12 words mnemonic from a random seed generation for purposes of paper backups
 
