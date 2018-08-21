@@ -4,10 +4,12 @@
 
 ### Terminology
 
-- `Wallet` - passphrase/pin protected with optional paper backup phrazes. Contains one or more accounts. Has a friendly display name. Has a backup-able individual data file.
+- `Wallet App` - the Spacemesh Wallet app. Include the wallet, dashboard and additional features.
+- `Wallet` / `Spacemesh Wallet` - passphrase/pin protected with optional paper backup phrases. Contains one or more accounts. Has a friendly display name. Has a backup-able individual data file. Implemented as a `BIP44 HD Wallet`. Each wallet is associated with only one network.
 - `Network` - mainnet, testnet1, testnet2, etc… identified by an id.
 - `Account` - A crypto key-pair.  Account address is its public key. Private key is only accessible to account owner (after unlocking the account’s wallet). Each account is associated with one specific network only. Has a friendly display name. Each account belongs to a specific wallet.
-- Conceptual hierarchy: Wallet -> NetworkId -> AccountId
+- `Default Account` - the key pair at index 0 of a Spacemesh Wallet (BIP32 account is constant 0 in the wallet). Additional accounts may be created following the BIP32 addresses scheme.
+
 
 ### Primary Use Cases
 
@@ -66,79 +68,48 @@
 2. User confirms the transaction
 3. The transaction is generated, signed and broadcasted to the Spacemesh network via the connected Spacemesh API endpoint (gateway, localhost, etc...)
 4. The transaction and its receipt is recorded in the wallet's `transaction log` so the user can access it at a later time, check transaction status and resubmit failed transactions
-5. User is notified when the transaction is confirmed by the network (most likely using the wallet's runtime platform notification capabiliteis)
-
-#### Sign Spacemesh Coin Transactions
-
-- To sign transaction, the user needs to unlock an HD wallet using his passphrase
-- See list of supported transactions for the `MVP1` milestone in the `MVP1` spec
-- Transactions are broadcasted to a connected node or remote gateway `Spacemesh API` endpoint
-- The default wallet address key-pair is used as the default wallet account, but advanced users may use additional key-pairs
+5. User is notified when the transaction is confirmed by the network (most likely using the wallet's runtime platform notification capabilities)
 
 
-### Restore an HD Wallet from paper backup
+### Restore Wallet from paper backup
 
 ### Get an account Spacemesh Coin balance
 
-### Backup HD Wallet data file
+### Backup wallet data file
 
-### Restore an HD Wallet from a data file
+### Restore wallet from a data file
 
+### Create a new wallet
 
-Design notes:
-- Wallet should implement BIP32 (HD Wallet), BIP39 (Paper wallet), BIP39 (Mnemonic backups) and BIP44 (Multi-purpose passphrase protected HD wallet).
-- See account file format spec in [Accounts](https://github.com/spacemeshos/go-spacemesh/wiki/node)
-- We need to register coin ID for Spacemesh Coin (SMC) and for each testnet Spacemesh Coin (SMCT1, SMCT2, etc...) See [BIP44](https://github.com/bitcoin/bips/blob/master/bip-0044.mediawiki) and [BIP44 LIST](https://github.com/satoshilabs/slips/blob/master/slip-0044.md)
-- TODO: Specify Wallet Web UI and interactive users flow.
+### Access a specific wallet
 
-- Wallet need to manage multiple HD wallets instances so user can switch between different wallets (mainent milestone only).
+### Name or rename a wallet
+
+### Create additional accounts in a wallet
+
+### Name or rename an account
 
 ----
 
-### First time user experience
-1. On startup, start new HD wallet flow...
-2. Prompt user for a passphrase he needs to store in password locker. Text input + Config.
-3. Generate a mnemonic seed from secure local RNG and display to user (English only or support multiple languages)
-4. Prompt user to write down the seed and consider prompting for confirmation. e.g. user needs to type 'I wrote it down'.
-5. Display HD Wallet main Spacemesh account to user and instruct him to use it as coinbase in his `Spacemesh Node`.
-6. Save key-pair index to storage as default wallet user account (allows user to switch accounts by picking new pairs from the HD Wallet)
+### Receive Spacemesh Coins Use Cases
 
-Notes
-- Optional - Name Wallet (`My Spacemesh Wallet`)
-- Optional - Skin Wallet (`default skin`)
-- Optional - Name Account (`My User Account`)
+1. Receive coins from a testnet tap (foucet)
+2. Buy on an exchange
+3. Display QR code and allow user to copy & share it with payer
 
-### On-going use - startup flow
-Condition: HD wallet and default user account loaded from local wallet store. Otherwise, start the first time user experience flow.
-1. Connect to a node on startup (automatically to a local node)
-2. Allow user to connect to a different node or gateway accessible on the network
-3. Display connection state and Spacemesh network id. e.g. testnet, mainnet
-4. Display default user account id (string + barcode)
-5. Display transfer token command to trigger coin transfer feature
-6. Display request Spacemesh Coins command (testnet only)
-7. Display command to create a new HD wallet (advanced)
+----
 
-### Transfer coins flow
-1. User clicks on the transfer coins command
-2. Prompt the user for his HD wallet passphrase
-3. Unlock the HD wallet using the passphrase and can access the user account's private key
-4. Prompt user for amount to transfer and destination account address (or to scan a QR code from another Spacemesh wallet running on another device)
-5. Pack params into `transaction binary format` and sign the payload with the user's private key
-6. Send the transaction to the Spacemesh API via the connected server
-7. Show transaction status (pending / confirmed)
+## Design notes
+- Wallet should follow the following specs:
+    - BIP23 HD Wallet
+    - BIP39 (Paper wallet)
+    - BIP39 (Mnemonic backups)
+    - BIP44 (Multi-purpose passphrase protected HD wallet)
 
-### Misc Features
-- Show a list of all transactions performed by a user
-- Provide button for copying public account address to the clipboard
-- User named and colored wallets
-- Multi languages support
-- Easily display account QR code
+- See account file format spec in [Accounts](https://github.com/spacemeshos/go-spacemesh/wiki/node)
 
-### Terminology
-- `Wallet App` - the Spacemesh Wallet app
-- `Spacemesh Wallet` - `A BIP44 HD Wallet`. The `Wallet App` manages access to one ore more wallets. Typical users will only need to use one wallet. Advanced users may require access to additional HD wallets. Each HD Wallet is protected by a passphrase and is recoverable from a Mnemonic passphrase
-- `Spacemesh Account` - specified by a unique indexed key pair in BIP44 account id 0, and not identical to `BIP44 accounts`. Each `BIP44 account` contains one ore more `Spacemesh Accounts`. So, for a Spacemesh Wallet, the BIP44 account id is always 0 and BIP addresses are referred to as accounts.
-- `Default Spacemesh Account` - the key pair at index 0 of a Spacemesh Wallet.
+- We need to register coin ID for Spacemesh Coin (SMC) and for each testnet Spacemesh Coin (SMCT1, SMCT2, etc...) See [BIP44](https://github.com/bitcoin/bips/blob/master/bip-0044.mediawiki) and [BIP44 LIST](https://github.com/satoshilabs/slips/blob/master/slip-0044.md)
+
 
 ```
 Wallet App -> Wallet -> Accounts -> Default Account (key pair at index 0)
