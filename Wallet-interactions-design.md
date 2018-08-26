@@ -37,16 +37,23 @@ When the wallet is accessed by a user for the first time on a platform, the app 
 </h1>
 
 #### Visual Elements and Interaction Design
-- `Wallet name` - Displays a user-friendly wallet name. With a reasonable default unique name. Clicking on the name should allow user to rename the wallet
-- `Wallet address` - Displays the public key of the first address for this HD Wallet (default address). Clicking on the address should display the full address and copy it to memory
-- `Copy address button` - Enables user to copy public address to clipboard. Clicking on it should copy the current displayed address to clipboard
-- `QR Code button` - Enables user to display the displayed address QR code. Clicking on it should display a large QR code image designed to be scanned by a mobile Spacemesh wallet or to be copied and shared.
+
+
+- `Account name` - Displays a user-friendly account name. With a reasonable default unique name. e.g. `My Main Account` Clicking on the name should allow user to rename the account
+
+- `Account Address` - Displays a preview of the account public key
+
+- `Copy address button` - Enables user to copy public address to clipboard. Clicking on it should open the copy account screen enabling the user to copy the QR code and/or the address and share it
+
+- `QR Code button` - Same as clicking on copy address button
+
 - `Help button` - Enables user to access screen support / help topics. Clicking on this button should display help topic for each screen visual element and interactive feature
-- `Settings button` - Enables user to access the wallet's settings. All wallet options should be accessible via the settings screen
-- `Spacemesh Coins balance` - Displays the `Spacemesh Coin` balance of the displayed address and the estimated Fiat value based on a fiat value oracle
-- `Warning area` - Displays warning based on wallet's state such as the case where the user didn't create a `paper backup` for the wallet
+
+- `Spacemesh Coins balance` - Displays the account's `Spacemesh Coin` balance the estimated fiat value based on a Spacemesh fiat value oracle
+- `Warning area` - Displays warning based on wallet's state such as the case where the user didn't create a `paper backup` for the wallet yet
+
 - `Pay button` - Enables user to transfer `Spacemesh Coins` to another account. Clicking on this button should trigger the `Payment use case` interaction
+
 - `Get coins button` - Access testnet faucet (tap) when connected to a testnet, and instructions on how to get paid in `Spacemesh Coins` when connected to a mainnet. On mobile native this should include a method to scan a Spacemesh address QR codes using the mobile phone's camera
-- `Applets button` - Access `Spacemesh Apps` (smart contracts) and `Spacemesh Tokens` features. Clicking on it should enable the user to interact with smart contracts and tokens
 
 ---
