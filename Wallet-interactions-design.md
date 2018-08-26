@@ -3,31 +3,38 @@ When the wallet is accessed by a user for the first time on a platform, the app 
 
 ### First Time UX Screen Mock
 
-![](https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/first_time_ux.png)
+<h1 align="center">
+<img src="https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/desktop_first_time_pin.jpg" />
+<img width="700px" src="https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/mobile_unlock_new_wallet.jpg" />
+</h1>
 
 #### Interaction Design
-- User is prompted to enter a passphrase and click `done` - this is the happy case
-- The App recommends the user to secure his / her passphrase in a password manager
-- User who wishes to import a wallet from paper backup or a file can access this functionality via the wallet's `settings button`
-- User can click on help to get support text about the interactions in the screen
-- Clicking on `done` displays the `Passphrase Confirmation Screen`
-
+- The app creates a new wallet and a new default account for the user automatically
+- The user is prompted to protect his wallet with a passphrase or using bio auth (Face ID, Touch ID, etc...)
+- User can click on help to get support text about the interactions in each screen
+- Providing a passphrase moves the user to the confirm passphrase step (see below)
+- Using a bio auth method such as Face ID or Touch ID bypasses the confirm passphrase step
 ---
 
 #### Passphrase Confirmation Screen Mock
 
-![](https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/wallet_first_time.png)
+<h1 align="center">
+<img width="700px" src="https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/mobile_confirm_pin.jpg" />
+</h1>
 
 #### Interaction Design
-- User is prompted to confirm his password and click `done`
-- User can `start over` in case he didn't memorize / saved his passphrase in a password manager
-- Clicking `Done` displays the wallet's `main screen`
+- The App prompts the user to verify his passphrase and recommends the user to store his / her passphrase in a password manager
+- User can `start over` in case he or she didn't memorize his passphrase
+- Confirming the passphrase takes the user to the default main account view in the new wallet
 
 ---
 
-#### Wallet Main Screen Mock
+#### Default Account View
 
-![](https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/wallet.png)
+<h1 align="center">
+<img src="https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/desktop_account_first_view.jpg" />
+<img width="700px" src="https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/mobile_account_first_time.jpg" />
+</h1>
 
 #### Visual Elements and Interaction Design
 - `Wallet name` - Displays a user-friendly wallet name. With a reasonable default unique name. Clicking on the name should allow user to rename the wallet
