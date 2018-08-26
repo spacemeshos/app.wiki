@@ -73,29 +73,66 @@
 
 ### Restore Wallet from paper backup
 
+1. User inputs the wallet's seed 12 words mnemonic
+2. User inputs a new pin code / passphrase or uses a biometric auth method to secure the new wallet data file in local storage
+3. The wallet is recreated and saved to local storage, protected by the passphrase or the bio auth method
+4. The wallet app starts pulling confirmed transactions for this wallet from the network and displayes them in the UI
+
 ### Get an account Spacemesh Coin balance
 
 ### Backup wallet data file
+1. User selects to backup a wallet data file
+2. If the file is not protected by a passphrase, e.g. with a bio auth method that user is asked to provide a pin / passprhase to protected the file data and the file data is encrypted with a key derived from the user's passphrase.
+3. On desktop, the app opens the OS file explorer (Finder, Explorer, etc...) in the file's directory and ideally selects the file
+4. On mobile, the app opens the save to file option as the file is in the encrypted native app local store. User can save his file to a cloud file storage or to the local file system
+
+
 
 ### Restore wallet from a data file
+1. User locates the data file path on his device local storage
+2. User is prompted to provide the wallet's pin code / passphrase
+3. The app imports the wallet to its local storage and adds a new wallet to its model
+4. User is prompt to protect the imported wallet with pin / passphrase or with a bio auth method (faceId, touchId, etc...)
 
 ### Create a new wallet
+1. User is prompted to name the wallet
+2. User names the new wallet
+3. User is prompted to protect the wallet with pin code / passphrase / bio auth method
+4. The wallet is created and protected according to the user's actions in step 3
+5. The app displays the wallet's default account
 
 ### Access a specific wallet
+1. User selects to open a specific wallet
+2. App presents a list of available wallets (previously accessed by it on that device)
+3. User unlocks the wallet using pin code / passphrase / bio auth
+4. The app display's the open wallets default account
 
 ### Name or rename a wallet
+1. User selects to name a wallet and enters new name
+2. Wallet name is updated in the app and in the wallet's data file
+
+Note that each wallet has a unique default name. e.g. 'My Main Wallet' for the first wallet and 'New Wallet' for advanced users who create a new wallet.
 
 ### Create additional accounts in a wallet
+1. User accesses the wallet
+2. User specify to add a new account in an open wallet
+3. User is prompted to name the new account
+4. The new account is added to the wallet (data file and app ui)
 
 ### Name or rename an account
+1. User accesses an account
+2. User specify to name the account and inputs the new unique account name
+3. Account is renamed in the wallet's data file
+
+Note that each wallet has a default account named `My Main Account`.
 
 ----
 
-### Receive Spacemesh Coins Use Cases
+## Receive Spacemesh Coins Use Cases
 
-1. Receive coins from a testnet tap (foucet)
-2. Buy on an exchange
-3. Display QR code and allow user to copy & share it with payer
+### Receive coins from a testnet tap (foucet)
+### Buy Spacemesh Coin on an exchange
+### Display QR code and allow user to copy & share it with payer
 
 ----
 
