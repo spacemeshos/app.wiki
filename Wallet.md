@@ -143,6 +143,7 @@ Note that each wallet has a default account named `My Main Account`.
     - BIP39 (Mnemonic backups)
     - BIP44 (Multi-purpose passphrase protected HD wallet)
 
+
 - See account file format spec in [Accounts](https://github.com/spacemeshos/go-spacemesh/wiki/node)
 
 - We need to register coin ID for Spacemesh Coin (SMC) and for each testnet Spacemesh Coin (SMCT1, SMCT2, etc...) See [BIP44](https://github.com/bitcoin/bips/blob/master/bip-0044.mediawiki) and [BIP44 LIST](https://github.com/satoshilabs/slips/blob/master/slip-0044.md)
