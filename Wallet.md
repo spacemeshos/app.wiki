@@ -206,4 +206,4 @@ Examples:
 - Research libs to generate QR code for a Spacemesh public key.
 
 ## Visual design
-- [Here](https://github.com/spacemeshos/app/wiki/wallet-visual-design)
+- [Here](https://github.com/spacemeshos/app/wiki/wallet-interactions-design)
