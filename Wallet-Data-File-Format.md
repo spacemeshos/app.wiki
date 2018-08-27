@@ -37,7 +37,8 @@
 - `kd` - key deviation meta-data for decrypting the payload 
 
 
-### Decrypted cypherText prettified json:
+### Decrypted cypherText prettified json
+- In-memory only - should not be persisted to file
 
 ```json
 {
