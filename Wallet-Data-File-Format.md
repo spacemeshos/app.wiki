@@ -1,3 +1,5 @@
+### On-disk json data
+
 ```json
 {
   "displayName": "[wallet_display_name]",
@@ -19,11 +21,12 @@
   }
 }```
 
-```
+### Decrypted cypherText prettified json:
+
+```json
 {
   "seed": "8662bcdb82f8a38f2d4c3a1b6d848fbb19f03d02388aca9442d5e4cc7b5c70aff02c452b",
-  "accounts": {
-    [ 
+  "accounts": [ 
       { "displayName": "account-0-display-name",
         "created": "unix-epoch-timestamp",
         "displayColor": "rgb-value"
@@ -33,6 +36,5 @@
         "displayColor": "rgb-value"
       }
    ]
-  }
 }
 ```
