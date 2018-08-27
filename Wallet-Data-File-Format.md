@@ -1,4 +1,4 @@
-### On-disk json data
+### On-disk json data format
 
 ```json
 {
