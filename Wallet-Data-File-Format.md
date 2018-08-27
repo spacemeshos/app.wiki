@@ -25,7 +25,7 @@
 - `displayName` - wallet user friendly display name
 - `created` - date wallet was created
 - `displayColor` - wallet display rgb value
-- `path` - wallet HD 44 path. Note that this specifies the wallet's network. e.g. testNet1, testNet2, mainNet... and that path excludes the accounts part
+- `path` - wallet HD 44 path. Note that this specifies the wallet's network. e.g. testNet1, testNet2, mainNet... and that path excludes the accounts part. We use path instead of just netId to support additional account sets per BIP32. For now, the account in the path is always 0 so the only variable in the path is the netId
 - `crypto` - encrypted payload and decryption metadata
 - `kd` - key deviation meta-data for decrypting the payload 
 
@@ -47,3 +47,9 @@
    ]
 }
 ```
+
+- `seed` - wallet's master random seed (256 bits)
+- `accounts` - accounts user display metadata. Note that the actual account addresses are derived from the seed
+  - `displayName` - account display name
+  - `created` - account creation time
+  - `displayColor` - account display rgb color 
