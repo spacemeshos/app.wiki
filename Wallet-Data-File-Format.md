@@ -65,13 +65,15 @@
 
 ## File name Format
 ```
-[file-name-encoded-wallet-display-name]-day-month-year.json
+[file-name-encoded-wallet-display-name]-[day-of-month-month-year].json
 ```
-
-examples
+example:
 ```
 my-main-wallet-03-08-2018.json
 ```
 
-The goal is to create a human readable file name so users will be able to which of their wallets is stored in which data file. This is useful when restoring a wallet from backup. User doesn't have to open the data file and inspect the wallet's display name - he can see what wallet the file stores directly when browsing this file in a directory on local or cloud storage.
+- The goal is to create a human readable file name so users will be able to which of their wallets is stored in which data file. 
+- This is useful when restoring a wallet from backup. 
+- User doesn't have to open the data file and inspect the wallet's display name - he can see what wallet the file stores directly when browsing this file in a directory on local or cloud storage. 
+- This is much more user-friendly than something like `106c11fa110e99fdcbc5b4a29ddbff7d.json`.
 
