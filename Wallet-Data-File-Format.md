@@ -49,7 +49,7 @@
 ```
 
 - `seed` - wallet's master random seed (256 bits)
-- `accounts` - accounts user display metadata. Note that the actual account addresses are derived from the seed
+- `accounts` - array of accounts user-display metadata. Note that the actual account addresses are derived from the seed. When a user adds an account to the wallet UI - a new entry for the account is added to the array with the account default meta-data such as display name and color. When a user renames an account or sets an account color then the info is saved here. The index in the array is the address index in the wallet. e.g. first entry is account 0 (the default spacemesh account for a wallet. The entry at index 1 is the first user added account, etc...
   - `displayName` - account display name
   - `created` - account creation time
   - `displayColor` - account display rgb color 
