@@ -1,3 +1,6 @@
+### Wallet File
+- Each wallet should be saved to its own file in local storage so it can be backed-up and restored independently of other user wallets.
+ 
 ### On-disk json data format
 
 ```json
@@ -22,6 +25,7 @@
   }
 }
 ```
+
 - `displayName` - wallet user friendly display name
 - `created` - date wallet was created
 - `displayColor` - wallet display rgb value
