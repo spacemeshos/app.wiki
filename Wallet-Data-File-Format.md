@@ -61,3 +61,17 @@
   - `displayName` - account display name
   - `created` - account creation time
   - `displayColor` - account display rgb color 
+- Note that for privacy purposes, we don't leak any account data such as account public address to the on-disk data.
+
+## File name Format
+```
+[file-name-encoded-wallet-display-name]-day-month-year.json
+```
+
+examples
+```
+my-main-wallet-03-08-2018.json
+```
+
+The goal is to create a human readable file name so users will be able to which of their wallets is stored in which data file. This is useful when restoring a wallet from backup. User doesn't have to open the data file and inspect the wallet's display name - he can see what wallet the file stores directly when browsing this file in a directory on local or cloud storage.
+
