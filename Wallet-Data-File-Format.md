@@ -2,7 +2,7 @@
 - Each wallet should be saved to its own file in local storage so it can be backed-up and restored independently of other user wallets.
  
 ### Product tasks
-- [ ] Research: fully specify key derivation and syntax. e.g. scrypt, or a more modern protocol
+- [ ] Research team: fully specify key derivation and syntax. e.g. scrypt, or a more modern KDF such as [PBKDF2]( https://en.wikipedia.org/wiki/PBKDF2)
 
 ### On-disk json data format
 
