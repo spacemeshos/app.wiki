@@ -1,6 +1,9 @@
 ### Wallet File
 - Each wallet should be saved to its own file in local storage so it can be backed-up and restored independently of other user wallets.
  
+### Product tasks
+- [ ] Fully specify key derivation
+
 ### On-disk json data format
 
 ```json
