@@ -78,7 +78,7 @@ my-main-wallet-03-08-2018.json
 - This is much more user-friendly than something like `106c11fa110e99fdcbc5b4a29ddbff7d.json`.
 
 ### Reference Materials
-
+- [KDF](https://en.wikipedia.org/wiki/Key_derivation_function)
 - [PBKDF2](https://en.wikipedia.org/wiki/PBKDF2), and https://en.wikipedia.org/wiki/List_of_PBKDF2_implementations
 - [Argon2](https://en.wikipedia.org/wiki/Argon2)
 - [Scrypt](https://en.wikipedia.org/wiki/Scrypt)
