@@ -166,11 +166,11 @@ Wallet App -> Wallet -> Accounts -> Default Account (key pair at index 0)
 - User can recreate the data file in case he or she lost the passphrase using the 12 words mnemonic from a paper backup
 
 ```
-Random Seed (32 bits) -> 12 words Mnemonic -> BIP32 Root Key -> BIP44 HD Wallet
+Random Seed (512 bits) -> 12 words Mnemonic -> BIP32 Root Key -> BIP44 HD Wallet
 ```
 
 ```
-User passphrase -> KDF -> Decrypt Random Seed (32 bits) from wallet file -> Access BIP44 HD Wallet or 12 words mnemonic
+User passphrase -> KDF -> Decrypt Random Seed (512 bits) from wallet file -> Access BIP44 HD Wallet or 12 words mnemonic
 ```
 
 #### BIP32 Considerations
