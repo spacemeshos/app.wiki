@@ -22,6 +22,13 @@
   }
 }
 ```
+- `displayName` - wallet user friendly display name
+- `created` - date wallet was created
+- `displayColor` - wallet display rgb value
+- `path` - wallet HD 44 path. Note that this specifies the wallet's network. e.g. testNet1, testNet2, mainNet... and that path excludes the accounts part
+- `crypto` - encrypted payload and decryption metadata
+- `kd` - key deviation meta-data for decrypting the payload 
+
 
 ### Decrypted cypherText prettified json:
 
