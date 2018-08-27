@@ -1,8 +1,8 @@
 ```json
 {
-  "display name": "[wallet_display_name]",
+  "displayName": "[wallet_display_name]",
   "created": "unix-epoch-timestamp",
-  "display color": "rgb-value",
+  "displayColor": "rgb-value",
   "crypto": {
     "cipher": "AES-128-CTR",
     "cipherText": "8662bcdb82f8a38f2d4c3a1b6d848fbb19f03d02388aca9442d5e4cc7b5c70aff02c452b",
@@ -18,3 +18,21 @@
     "salt": "48464c24034c1e706c82336172b67156"
   }
 }```
+
+```
+{
+  "seed": "8662bcdb82f8a38f2d4c3a1b6d848fbb19f03d02388aca9442d5e4cc7b5c70aff02c452b",
+  "accounts": {
+    [ 
+      { "displayName": "account-0-display-name",
+        "created": "unix-epoch-timestamp",
+        "displayColor": "rgb-value"
+      },
+      { "displayName": "account-1-display-name",
+        "created": "unix-epoch-timestamp",
+        "displayColor": "rgb-value"
+      }
+   ]
+  }
+}
+```
