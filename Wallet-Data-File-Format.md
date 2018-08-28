@@ -1,9 +1,6 @@
 ### Wallet File
 - Each wallet should be saved to its own file in local storage so it can be backed-up and restored independently of other user wallets.
  
-### Product tasks
-- [ ] Research team: fully specify key derivation and syntax. e.g. scrypt or the more modern [Argon2](https://en.wikipedia.org/wiki/Argon2). The current design assumes scrypt (see kd params)
-
 ### On-disk json data format
 
 ```json
@@ -77,7 +74,10 @@ my-main-wallet-03-08-2018.json
 - User doesn't have to open the data file and inspect the wallet's display name - he can see what wallet the file stores directly when browsing this file in a directory on local or cloud storage. 
 - This is much more user-friendly than something like `106c11fa110e99fdcbc5b4a29ddbff7d.json`.
 
-### Reference Materials
+Key Derivation Function
+- We'd like use PBKDF2 and AES from [crypto-js](https://github.com/brix/crypto-js) (pending security review)
+
+### Related Info
 - [KDF](https://en.wikipedia.org/wiki/Key_derivation_function)
 - [PBKDF2](https://en.wikipedia.org/wiki/PBKDF2), and https://en.wikipedia.org/wiki/List_of_PBKDF2_implementations
 - [Argon2](https://en.wikipedia.org/wiki/Argon2)
