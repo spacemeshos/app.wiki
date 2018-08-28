@@ -63,7 +63,7 @@
   - `displayColor` - account display rgb color 
 - Note that for privacy purposes, we don't leak any account data such as account public address to the on-disk data.
 
-## File name Format
+## File name syntax
 ```
 [file-name-encoded-wallet-display-name]-[day-of-month-month-year].json
 ```
