@@ -2,10 +2,11 @@
 The App includes a view that enables the user to access all main app components. Currently wallet and dashboard.
 
 ## Desktop Design Concept
-- add mock Here
+
+![](https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/desktop_account_first_view.jpg)
 
 ## Mobile Design Concept
-- add mock here
+![](https://github.com/spacemeshos/app/blob/master/design/resources/mocks2.0/mobile_menu.jpg)
 
 ----
 
