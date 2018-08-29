@@ -12,7 +12,8 @@ The App includes a view that enables the user to access all main app components.
 
 ## Visual Components
 ### Top Bar
-The top bar (green in the mock) is consistent across all app screens.
+The top bar (green in the mock) is consistent across all app screens. Click / tap on mobile displays the app's menu which provide access to all app features (wallet, dashboard, dapps, etc...). On desktop the menu is always visible on the left-side.
+
 
 ### Home Button
 Provides easy access to the App Home (this screen) from any screen
