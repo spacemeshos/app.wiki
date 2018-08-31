@@ -1,5 +1,5 @@
 ### Wallet File
-- Each wallet should be saved to its own file in local storage so it can be backed-up and restored independently of other user wallets.
+- Each wallet should be saved to its own file in local (or cloud) storage so it can be backed-up and restored independently of other user wallets.
  
 ### On-disk json data format
 
