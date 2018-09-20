@@ -22,11 +22,10 @@ The app is built on top of the [cosmic app seed](https://gitter.im/spacemesh-os/
 ### Mobile Class Screens
 - Native iOS and Android Apps
 
-
 ## Interaction Design Guides
 - [Wallet Interactions](https://github.com/spacemeshos/app/wiki/wallet-interactions-design)
 - [Payments ](https://github.com/spacemeshos/app/wiki/payments-interaction-desgin)
 - [Wallet Paper Backup](https://github.com/spacemeshos/app/wiki/Wallet-paper-backup.md)
 
 ## Related Projects
-- [Cosmos App Seed](https://blog.cosmos.network/cosmos-ui-release-b841e3afc352)
+- [Cosmic App Seed](https://blog.cosmos.network/cosmos-ui-release-b841e3afc352)
