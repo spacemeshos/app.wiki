@@ -2,7 +2,7 @@
 ### Terminology, Use Cases and Requirements
 
 ### Overview
-- The wallet app runs in the context of the `Spacemesh App` in a web browser, natively on a mobile device (iOS or Android), or in the Spacemesh App native cross-platform (OS X, Windows or Linux) desktop app. The app and the wallet are implemented in Javascript and can npm modules, including modules that contain wasm code.
+- The wallet app runs in the context of the `Spacemesh App` in a web browser, natively on a mobile device (iOS or Android), or in the Spacemesh App native cross-platform desktop app (on OS X, Windows or Linux). The app and the wallet are implemented in Javascript and can use npm modules, including modules that contain wasm code.
 
 ### Terminology
 - `Wallet App` - the Spacemesh Wallet app. It includes the wallet, dashboard and additional features.
@@ -29,7 +29,7 @@ Network Id -> Wallet (random seed) -> Default Account + Optional additional acco
 - `Signatures Scheme`
     - Accounts should use BLS signatures
     - We need to implement support for deriving BLS signatures from one master random seed by extending [BIP32](https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki) key derivation, which  only supports `secp256k1` signatures
-- `Default Account` - the accpimt wotj a key pair at index 0 of a Spacemesh Wallet (`BIP32 account` is constant 0 in the wallet). Additional accounts may be created following the BIP32 addresses scheme (extended to support BLS)
+- `Default Account` - a key pair at index 0 of a Spacemesh Wallet (`BIP32 account` is constant 0 in the wallet). Additional accounts may be created following the BIP32 addresses scheme (extended to support BLS)
 
 ### Research Tasks
 1. Extend BIP32 signature derivation function to support BLS signatures. e.g. Generate a valid random BLS key pair based on a master random seed
