@@ -5,37 +5,37 @@
 - The wallet app runs in the context of the `Spacemesh App` in a web browser, natively on a mobile device (iOS or Android), or in the Spacemesh App native cross-platform desktop app (on OS X, Windows or Linux). The app and the wallet are implemented in Javascript and can use npm modules, including modules that contain wasm code.
 
 ### Terminology
-- `Wallet App` - the Spacemesh Wallet app. It includes the wallet, dashboard and additional features.
+- `Wallet App` or `Wallet`- the Spacemesh Wallet app. It includes the wallet, dashboard and additional features.
+
 - `Network` - mainnet, testnet1, testnet2, etc… identified by an id.
+
 - `Spacemesh Wallet` (`Wallet`)
-    - Passphrase / pin (or bio-auth on supported platforms) protected with optional paper backup phrases.
-    - Contains one or more accounts. A default account and optional additional accounts
-    - Has a friendly display name
-    - Has a backup-able individual data file
-    - Implemented using `BIP44 HD Wallet` and additional BIPs
-    - Associated with only one network id
+    - Passphrase / pin (or bio-auth on supported platforms) protected with optional paper backup phrases
+    - Contains one or more accounts. One default account and optional additional accounts
+    - Has a friendly display name with a reasonable default. e.g. 'Main Wallet'
+    - Has a backup-able data file which contains passphrase encrypted wallet and account data
+    - Implemented using the `BIP44 HD Wallet` spec and additional related BIPs
+    - Associated with only one network id.    
+
+
 - `Account`
-    - Has a friendly display name
-    - Always belongs to a specific wallet
     - Has one BLS signature key-pair (private and public key)
     - Has an account public address which is its public key
+    - Has a friendly display name with a reasonable default. e.g. 'Main Account'
+    - Always belongs to a specific wallet
     - An account private key should be only accessible by account owner (by unlocking the account’s wallet)
-    - Each account is associated with one specific network only
+    - Associated with only one specific network id
 
-```
-Network Id -> Wallet (random seed) -> Default Account + Optional additional accounts.
-```
+    ```
+    Network Id -> Wallet (random seed) -> Default Account + Optional additional accounts.
+    ```
 
 - `Signatures Scheme`
     - Accounts should use BLS signatures
     - We need to implement support for deriving BLS signatures from one master random seed by extending [BIP32](https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki) key derivation, which  only supports `secp256k1` signatures
+
+
 - `Default Account` - a key pair at index 0 of a Spacemesh Wallet (`BIP32 account` is constant 0 in the wallet). Additional accounts may be created following the BIP32 addresses scheme (extended to support BLS)
-
-### Research Tasks
-1. Extend BIP32 signature derivation function to support BLS signatures. e.g. Generate a valid random BLS key pair based on a master random seed
-2. Determine which BLS signatures Javascript library to use or recommend to build our own
-3. Determine the `key derivation function` to be used for encrypting user pin numbers on storage to circumvent brute force attacks on wallet data files. e.g. an implementation of [PKDF2](https://en.wikipedia.org/wiki/PBKDF2)
-
 
 ### Primary Use Cases
 
@@ -58,14 +58,14 @@ Network Id -> Wallet (random seed) -> Default Account + Optional additional acco
     - The wallet is persisted to local storage with a private key derived from the passphrase using a key derivation algorithm (to mitigate brute force attacks against wallet files)
     - Each wallet should be saved to a stand-alone wallet data file so the user can easily backup each wallet individually and identify files by his friendly wallet names.
     - Technically, an `BIP44 HD Wallet` is created from a random generated BIP32 specified seed and the user provided passphrase
-    - Alternatively, user can use a biometric authentication method instead of a passphrase. e.g. FaceId on iPHone X or newer, and TouchID on new Macbook Pro devices. This should only be supported when the wallet runs on a device that supports such auth method
+    - Alternatively, user can use a biometric authentication method instead of a passphrase. e.g. FaceId on iPHone X or newer, and TouchID on new MacBook Pro devices. This should only be supported when the wallet runs on a device that supports such auth method
 
 3. Continue to the optional backup wallet use case from here
 
 
 #### Use Case 2 - Backup a wallet
 
-1. User tells the app he'd like to backup his wallet or app determines that it needs to prompt the user to backup his wallet.
+1. User tells the app he'd like to backup his wallet or the app determines that it needs to prompt the user to backup his wallet
 
 2. App displays the wallet's randomly generated `12 words mnemonic` and instruct user to write them on paper and store in a safe place. User may chose to backup at a later time
 
@@ -105,13 +105,14 @@ First App Run - new user wallet
 
 Second Run - existing user wallet
 1. Load the default wallet data and get the network ID from the user's wallet
-2. Attempt to connect to a locally running node api endpoint.
-3. If was able to connect to the local api, and the api is not running the same network id as the wallet's network id then disconnect.
-4. If disconnected or fail to connect then connect via the gateway providing the network id of the wallet.
-5. If connection fails then warns user that he's offline, otherwise show the connection state.
+2. Attempt to connect to a locally running node api endpoint
+3. If connected to the local api, and the api is not running the same network id as the wallet's network id then disconnect
+4. If disconnected or fail to connect then connect via the gateway providing the network id of the wallet
+5. If connection fails then warns user that he's offline, otherwise show the connection state
 
-- The current networkID as well as the connection state (disconnected / connecting / connected) should always be visible in the UI.
-- When switching between wallets with different network id. The app should connect to the newly opened wallet network id as specified above.
+- The current networkID as well as the connection state (disconnected / connecting / connected) should always be visible in the UI
+
+- When switching between wallets with different network id. The app should connect to the newly opened wallet network id as specified above
 
 
 #### Use Case 5: Transfer Spacemesh Coin to another account
@@ -187,6 +188,12 @@ Note that each wallet has a default account named `My Main Account`.
 ### Use Case 16: Display QR code and allow user to copy & share it with payer
 
 ----
+
+## Research Tasks
+1. Extend BIP32 signature derivation function to support BLS signatures. e.g. Generate a valid random BLS key pair based on a master random seed
+2. Determine which BLS signatures Javascript library to use or recommend to build our own
+3. Determine the `key derivation function` to be used for encrypting user pin numbers on storage to circumvent brute force attacks on wallet data files. e.g. an implementation of [PKDF2](https://en.wikipedia.org/wiki/PBKDF2)
+
 
 ## Tech Notes
 - Wallet should follow the following specs:
