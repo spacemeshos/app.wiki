@@ -123,7 +123,7 @@ Second Run - existing user wallet
 5. User is notified when the transaction is confirmed by the network (most likely using the wallet's runtime platform notification capabilities)
 
 
-### Use Case 6: Restore Wallet from paper backup
+### Use Case 6: Restore a wallet from paper backup
 
 1. User inputs the wallet's seed 12 words mnemonic
 2. User inputs a new pin code / passphrase or uses a biometric auth method to secure the new wallet data file in local storage
@@ -132,13 +132,13 @@ Second Run - existing user wallet
 
 ### Use Case 7: Get an account Spacemesh Coins balance
 
+The Spacemesh API provides this functionality so the wallet can display any account current Spacemesh Coins balance. So, when an account is displayed in the UI, the app should use the API endpoint to get async the current balance and display it when data was returned from the API. The API should also provide a fiat currencies conversion rate oracle so the wallet can display amounts in USD or another user specified supported fiat currency such as EURO.
+
 ### Backup wallet data file
-1. User selects to backup a wallet data file
+1. User selects to backup a wallet data file for his wallet
 2. If the file is not protected by a passphrase, e.g. with a bio auth method that user is asked to provide a pin / passprhase to protected the file data and the file data is encrypted with a key derived from the user's passphrase.
 3. On desktop, the app opens the OS file explorer (Finder, Explorer, etc...) in the file's directory and ideally selects the file
 4. On mobile, the app opens the save to file option as the file is in the encrypted native app local store. User can save his file to a cloud file storage or to the local file system
-
-
 
 ### Use Case 8: Restore wallet from a data file
 1. User locates the data file path on his device local storage
@@ -147,7 +147,7 @@ Second Run - existing user wallet
 4. User is prompt to protect the imported wallet with pin / passphrase or with a bio auth method (faceId, touchId, etc...)
 
 ### Use Case 9: Create a new wallet
-1. User is prompted to name the wallet
+1. User is prompted to name the wallet (wallet friendly name)
 2. User names the new wallet
 3. User is prompted to protect the wallet with pin code / passphrase / bio auth method
 4. The wallet is created and protected according to the user's actions in step 3
@@ -188,7 +188,7 @@ Note that each wallet has a default account named `My Main Account`.
 
 ----
 
-## Design notes
+## Tech Notes
 - Wallet should follow the following specs:
     - BIP23 HD Wallet
     - BIP39 (Paper wallet)
@@ -200,14 +200,10 @@ Note that each wallet has a default account named `My Main Account`.
 
 - We need to register coin ID for Spacemesh Coin (SMC) and for each testnet Spacemesh Coin (SMCT1, SMCT2, etc...) See [BIP44](https://github.com/bitcoin/bips/blob/master/bip-0044.mediawiki) and [BIP44 LIST](https://github.com/satoshilabs/slips/blob/master/slip-0044.md)
 
-
 ```
-Wallet App -> Wallet -> Accounts -> Default Account (key pair at index 0)
+Wallet App -> Wallet -> {NetworkId, Accounts} -> Default Account (key pair at index 0)
 ```
-
-### Tech notes
-
-#### Pass-phrases and Paper Backups
+#### Passphrases and Paper Backups
 
 - We use [BIP39](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki) for 12 words mnemonic from a random seed generation for purposes of paper backups
 
@@ -253,9 +249,8 @@ Examples:
 - BIP44 Multi-Account Hierarchy for Deterministic Wallets. Read more at the official BIP44 spec
 - Keys are never stored in the cloud - only locally on the device, and store is encrypted with a key derived from user provided passphrase (or bio auth measure)
 
-
 ## QR Codes Support
-- Research libs to generate QR code for a Spacemesh public key.
+- TODO: Research libs to generate QR code for a Spacemesh public key.
 
 ## Visual design
 - [Here](https://github.com/spacemeshos/app/wiki/wallet-interactions-design)
