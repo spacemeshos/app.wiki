@@ -86,25 +86,36 @@ User needs to provide a coinbase account for his 'Spacemesh full p2p node'.
 Note: think about automated setup using the node's https-json API that is secure. e.g. user needs to confirm the account in the node REPL to avoid attacks which set a rough coinbase account for a node.
 
 
-#### Use Case 4: Connect to the Spacemesh Network
+#### Use Case 4: Connecting to the Spacemesh Network
 
-1. Connect to a Spacemesh Node
+Background
+There are 2 main options to connect to the Spacemesh network, which technically means connect to a Spacemesh json-http API endpoint. On desktop, connect to a locally running Spacemesh mode, or to the Spacemesh gateway api endpoint. On mobile connection is always through the Spacemesh gateway api endpoint. Note that an API end point always provides the API for a specific network id.
 
-- the node can be a locally running Spacemesh Node via its locally available `grpc` or `http-json` api endpoint or to a remote `Spacemesh https gateway`
+The app has a notion of a `default network`. For the testnet release, before the mainnet is released, this should be setup to the Spacemesh testnet1. When the mainent is released, the default network should be the Spacemesh mainent and developer will be able to switch to the testnet for testing purposes.
 
-    - There are 2 params: an API endpoint and the network id. e.g. User may connect to testnet1 via a publicly available gateway or via a local node configured to run on testnet1
-    - Each wallet release will have a default hard-coded network id. e.g. for the testnet milestone, wallet will be configured to connect to the testnet. For the mainnet launch, wallet will be configured to connect to the mainent by default and developers will be able to switch to a testnet for testing purposes
-    - By default, the wallet attempts to connect to a locally running Spacemesh Node
-    - If this fails, the wallet attempts to connect via the gateway to the network
-    - If this fails then wallet prompts the user for the gateway (or node) api network address
-    - User can change between networks and endpoints
-    - Each endpoints provide the network id it supports. e.g. a local node may be on testnet1 or mainnet. A gateway may be serving the api for the mainnet
+The app will be pre-configured with gateway endpoints for all supported networks, e.g. testnet1, testnet2, mainnet.
 
-    - This is an advanced feature as regular users will only ever need to connect to mainnet
-    - Validators will likely want to connect to their locally running full node
-    - Users who don't run full nodes will want to connect to the gateway
+On app startup, the app should try to connect to an API using the following rules:
 
-#### Transfer Spacemesh Coin to another account
+First App Run - new user wallet
+1. Attempt to connect to the default network via a local node api endpoint by using a well-known default port.
+2. If connection fails, attempt to connect to the default network via a preconfigured gateway endpoint.
+3. If connection fails, show error and show offline connection state.
+4. Once connected or if connection failed create a new wallet for the user in the default network
+
+Second Run - existing user wallet
+1. Load the default wallet data and get the network ID from the user's wallet
+2. Attempt to connect to a locally running node api endpoint.
+3. If was able to connect to the local api, and the api is not running the same network id as the wallet's network id then disconnect.
+4. If disconnected or fail to connect then connect via the gateway providing the network id of the wallet.
+5. If connection fails then warns user that he's offline, otherwise show the connection state.
+
+- The current networkID as well as the connection state (disconnected / connecting / connected) should always be visible in the UI.
+- When switching between wallets with different network id. The app should connect to the newly opened wallet network id as specified above.
+
+
+#### Use Case 5: Transfer Spacemesh Coin to another account
+
 1. User inputs the payee account address (public key), amount to transfer and the transaction fee (auto computed using default gas price and only an issue once the network is at full transactional capacity. While the network growth, fee will be set to a very low amount just to mitigate spam attacks and users won't need to modify a gas price)
 2. User confirms the transaction
 3. The transaction is generated, signed and broadcasted to the Spacemesh network via the connected Spacemesh API endpoint (gateway, localhost, etc...)
@@ -112,14 +123,14 @@ Note: think about automated setup using the node's https-json API that is secure
 5. User is notified when the transaction is confirmed by the network (most likely using the wallet's runtime platform notification capabilities)
 
 
-### Restore Wallet from paper backup
+### Use Case 6: Restore Wallet from paper backup
 
 1. User inputs the wallet's seed 12 words mnemonic
 2. User inputs a new pin code / passphrase or uses a biometric auth method to secure the new wallet data file in local storage
 3. The wallet is recreated and saved to local storage, protected by the passphrase or the bio auth method
 4. The wallet app starts pulling confirmed transactions for this wallet from the network and displayes them in the UI
 
-### Get an account Spacemesh Coin balance
+### Use Case 7: Get an account Spacemesh Coins balance
 
 ### Backup wallet data file
 1. User selects to backup a wallet data file
@@ -129,38 +140,38 @@ Note: think about automated setup using the node's https-json API that is secure
 
 
 
-### Restore wallet from a data file
+### Use Case 8: Restore wallet from a data file
 1. User locates the data file path on his device local storage
 2. User is prompted to provide the wallet's pin code / passphrase
 3. The app imports the wallet to its local storage and adds a new wallet to its model
 4. User is prompt to protect the imported wallet with pin / passphrase or with a bio auth method (faceId, touchId, etc...)
 
-### Create a new wallet
+### Use Case 9: Create a new wallet
 1. User is prompted to name the wallet
 2. User names the new wallet
 3. User is prompted to protect the wallet with pin code / passphrase / bio auth method
 4. The wallet is created and protected according to the user's actions in step 3
 5. The app displays the wallet's default account
 
-### Access a specific wallet
+### Use Case 10: Access a specific wallet
 1. User selects to open a specific wallet
 2. App presents a list of available wallets (previously accessed by it on that device)
 3. User unlocks the wallet using pin code / passphrase / bio auth
 4. The app display's the open wallets default account
 
-### Name or rename a wallet
+### Use Case 11: Name or rename a wallet
 1. User selects to name a wallet and enters new name
 2. Wallet name is updated in the app and in the wallet's data file
 
 Note that each wallet has a unique default name. e.g. 'My Main Wallet' for the first wallet and 'New Wallet' for advanced users who create a new wallet.
 
-### Create additional accounts in a wallet
+### Use Case 12: Create additional accounts in a wallet
 1. User accesses the wallet
 2. User specify to add a new account in an open wallet
 3. User is prompted to name the new account
 4. The new account is added to the wallet (data file and app ui)
 
-### Name or rename an account
+### Use Case 13: Name or rename an account
 1. User accesses an account
 2. User specify to name the account and inputs the new unique account name
 3. Account is renamed in the wallet's data file
@@ -171,9 +182,9 @@ Note that each wallet has a default account named `My Main Account`.
 
 ## Receive Spacemesh Coins Use Cases
 
-### Receive coins from a testnet tap (foucet)
-### Buy Spacemesh Coin on an exchange
-### Display QR code and allow user to copy & share it with payer
+### Use Case 14: Receive coins from a testnet tap (foucet)
+### Use Case 15: Buy Spacemesh Coin on an exchange
+### Use Case 16: Display QR code and allow user to copy & share it with payer
 
 ----
 
