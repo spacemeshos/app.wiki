@@ -39,7 +39,7 @@ Network Id -> Wallet (random seed) -> Default Account + Optional additional acco
 
 ### Primary Use Cases
 
-#### Create a new Wallet
+#### Use Case 1. Create a new wallet
 
 1. User creates a new `wallet`
 
@@ -51,21 +51,30 @@ Network Id -> Wallet (random seed) -> Default Account + Optional additional acco
     - Note that it is highly-likely that the vast majority of users will only need one wallet with one account and will never need to create additional accounts or wallets or to switch from the mainnet to a testnet
     - We are likely to automate the implementation of this use case for the first time user experience. So, when a new user opens the app for the first time, a new wallet on mainent is automatically created and the interaction starts from the next step
 
+
 2. User provides and confirms a passphrase / PIN for securing access to the wallet on his or her device
 
     - User is strongly encouraged to store the passphrase in a password manager such as 1Password
     - The wallet is persisted to local storage with a private key derived from the passphrase using a key derivation algorithm (to mitigate brute force attacks against wallet files)
     - Each wallet should be saved to a stand-alone wallet data file so the user can easily backup each wallet individually and identify files by his friendly wallet names.
     - Technically, an `BIP44 HD Wallet` is created from a random generated BIP32 specified seed and the user provided passphrase
-    - Alternatively, user can use a biometric authentication method instead of a passphrase. e.g. FaceId on iPHone X or newer, and TouchID on new Macbook Pro devices. This should only be supported when the wallet runs on a device that supports such auth method.
+    - Alternatively, user can use a biometric authentication method instead of a passphrase. e.g. FaceId on iPHone X or newer, and TouchID on new Macbook Pro devices. This should only be supported when the wallet runs on a device that supports such auth method
 
-3. Backup wallet (optional)
-    3.1 App displays the wallet's randomly generated `12 words mnemonic` and instruct user to write them on paper and store in a safe place. User may chose to backup at a later time
-    3.2 App asks the user to confirm his written down 12 words mnemonic by challenging him to provide some of them (see UX)
+3. Continue to the optional backup wallet use case from here
 
-    - We may force user user to perform and verify a backup once he or she has a minimum `Spacemesh Coin` balance in the wallet, or maybe even on the start of the app's second user session before allowing him or her to transact with `Spacemesh Coins`
 
-#### Specify Spacemesh Node Coinbase account
+#### Use Case 2 - Backup a wallet
+
+1. User tells the app he'd like to backup his wallet or app determines that it needs to prompt the user to backup his wallet.
+
+2. App displays the wallet's randomly generated `12 words mnemonic` and instruct user to write them on paper and store in a safe place. User may chose to backup at a later time
+
+3. App asks the user to confirm his written down 12 words mnemonic by challenging him to provide some of them (see UX)
+
+
+Note: we may force user user to perform and verify a backup once he or she has a minimum `Spacemesh Coin` balance in the wallet, or maybe even on the start of the app's second user session before allowing him or her to transact with `Spacemesh Coins`
+
+#### User Case 3 - Specify Spacemesh Node Coinbase account
 User needs to provide a coinbase account for his 'Spacemesh full p2p node'.
 
 1. User unlocks a wallet using the passphrase (or bio auth on supported platforms) or has just created a new wallet (first app user session)
@@ -77,11 +86,13 @@ User needs to provide a coinbase account for his 'Spacemesh full p2p node'.
 Note: think about automated setup using the node's https-json API that is secure. e.g. user needs to confirm the account in the node REPL to avoid attacks which set a rough coinbase account for a node.
 
 
-#### Connect to the Spacemesh Network
+#### Use Case 4: Connect to the Spacemesh Network
 
-1. Connect to a Spacemesh Node - this node can be a locally running Spacemesh Node with a functional grpc or http-json api endpoint or to a remote `Spacemesh https gateway`
+1. Connect to a Spacemesh Node
 
-    - there are 2 params: the network gateway and the network id. e.g. User may connect to testnet1 via a publicly available gateway or via a local node configured to run on testnet1
+- the node can be a locally running Spacemesh Node via its locally available `grpc` or `http-json` api endpoint or to a remote `Spacemesh https gateway`
+
+    - There are 2 params: an API endpoint and the network id. e.g. User may connect to testnet1 via a publicly available gateway or via a local node configured to run on testnet1
     - Each wallet release will have a default hard-coded network id. e.g. for the testnet milestone, wallet will be configured to connect to the testnet. For the mainnet launch, wallet will be configured to connect to the mainent by default and developers will be able to switch to a testnet for testing purposes
     - By default, the wallet attempts to connect to a locally running Spacemesh Node
     - If this fails, the wallet attempts to connect via the gateway to the network
