@@ -27,11 +27,11 @@ Network Id -> Wallet (random seed) -> Default Account + Optional additional acco
 ```
 
 - `Signatures Scheme`
-    - Accounts should use BLS signatures.
+    - Accounts should use BLS signatures
     - We need to implement support for deriving BLS signatures from one master random seed by extending [BIP32](https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki) key derivation, which  only supports `secp256k1` signatures
 - `Default Account` - the accpimt wotj a key pair at index 0 of a Spacemesh Wallet (`BIP32 account` is constant 0 in the wallet). Additional accounts may be created following the BIP32 addresses scheme (extended to support BLS)
 
-### Research Team Tasks
+### Research Tasks
 1. Extend BIP32 signature derivation function to support BLS signatures. e.g. Generate a valid random BLS key pair based on a master random seed
 2. Determine which BLS signatures Javascript library to use or recommend to build our own
 3. Determine the `key derivation function` to be used for encrypting user pin numbers on storage to circumvent brute force attacks on wallet data files. e.g. an implementation of [PKDF2](https://en.wikipedia.org/wiki/PBKDF2)
@@ -41,37 +41,41 @@ Network Id -> Wallet (random seed) -> Default Account + Optional additional acco
 
 #### Create a new Wallet
 
-1. User creates a new user `wallet`
+1. User creates a new `wallet`
 
-    - Technically a new `BIP44 HD Wallet` with BLS support is created for each new wallet
-    - Each new wallet has a `default user account` which is created from the wallet's first address key-pair (at BIP44 account 0)
+    - a new `BIP44 HD Wallet` with BLS support is created for each new wallet
+    - Each new wallet has a `default account` which is created from the wallet's first address key-pair (at BIP44 account 0)
     - User may create additional accounts in the wallet for the wallet's network id
-    - User may create more than one wallet - each wallet is secured with a different passphrase and optionally with a 12 words mnemonic for paper backups
+    - User may create additional wallets - each wallet is secured with a different passphrase and optionally with a 12 words mnemonic for paper backups
     - Each wallet is associated with a specific network id. e.g. mainnet, testnet1, etc... To work with multiple networks, user is expected to switch between wallets
-    - Note that it is likely that the vast majority of users will only need 1 wallet with 1 account and will never need to create additional accounts or wallets or to switch from the mainnet
-    - We are likely to automate this step in the UX for the first time user experience. So when a new user opens the app for the first time, a new wallet on mainent is automatically created and the interaction starts from the next step
+    - Note that it is highly-likely that the vast majority of users will only need one wallet with one account and will never need to create additional accounts or wallets or to switch from the mainnet to a testnet
+    - We are likely to automate the implementation of this use case for the first time user experience. So, when a new user opens the app for the first time, a new wallet on mainent is automatically created and the interaction starts from the next step
 
-2. User provides and confirms a passphrase for securing access to the wallet on his or her device
+2. User provides and confirms a passphrase / PIN for securing access to the wallet on his or her device
 
     - User is strongly encouraged to store the passphrase in a password manager such as 1Password
-    - The wallet is saved to local storage with a private key derived from the passphrase using a key derivation algorithm (to mitigate brute force attacks against wallet files)
-    - Each wallet should be saved to a stand-alone wallet data file so the user can backup each wallet individually
-    - Technically, an `HD Wallet` is created from a random generated BIP32 specified seed and the user provided passphrase
-    - Alternatively, user can use a biometric authentication method instead of a passphrase. e.g. FaceId on iPHone X or newer, and TouchID on new Macbook Pro devices
+    - The wallet is persisted to local storage with a private key derived from the passphrase using a key derivation algorithm (to mitigate brute force attacks against wallet files)
+    - Each wallet should be saved to a stand-alone wallet data file so the user can easily backup each wallet individually and identify files by his friendly wallet names.
+    - Technically, an `BIP44 HD Wallet` is created from a random generated BIP32 specified seed and the user provided passphrase
+    - Alternatively, user can use a biometric authentication method instead of a passphrase. e.g. FaceId on iPHone X or newer, and TouchID on new Macbook Pro devices. This should only be supported when the wallet runs on a device that supports such auth method.
 
 3. Backup wallet (optional)
-    - Display the wallet's randomly generated 12 words mnemonic and instruct user to write them on paper and store in a safe place. User may chose to backup at a later time
-    - We may force user user to backup once he or she has a minimum Spacemesh Coin balance in the wallet or even on the second app run before allowing him or her to transact
+    3.1 App displays the wallet's randomly generated `12 words mnemonic` and instruct user to write them on paper and store in a safe place. User may chose to backup at a later time
+    3.2 App asks the user to confirm his written down 12 words mnemonic by challenging him to provide some of them (see UX)
 
-#### Specify a Spacemesh Node coinbase account
+    - We may force user user to perform and verify a backup once he or she has a minimum `Spacemesh Coin` balance in the wallet, or maybe even on the start of the app's second user session before allowing him or her to transact with `Spacemesh Coins`
 
-1. User unlocks a wallet using the passphrase (or bio auth on supported platforms) or has just created a new wallet (first app run)
+#### Specify Spacemesh Node Coinbase account
+User needs to provide a coinbase account for his 'Spacemesh full p2p node'.
 
-2. The default user account is presented (account at index 0 for the wallet)
+1. User unlocks a wallet using the passphrase (or bio auth on supported platforms) or has just created a new wallet (first app user session)
 
-    - User needs it to provide a coinbase account for its Spacemesh full p2p node as part of the node setup
-    - The account public key is displayed as well as means to copy it
-    - This is used by the user to set a `coinbase account` for a `Spacemesh Node`
+2. The default user account is presented (account at index 0 for the wallet) as well as means to copy it (copy address icon)
+
+3. User copies the account public address and sets it as the `coinbase account` for a `Spacemesh Node`
+
+Note: think about automated setup using the node's https-json API that is secure. e.g. user needs to confirm the account in the node REPL to avoid attacks which set a rough coinbase account for a node.
+
 
 #### Connect to the Spacemesh Network
 
