@@ -1,23 +1,49 @@
-## Terminology, Use Cases and Requirements
+## Wallet Product Notes
+### Terminology, Use Cases and Requirements
 
-- The wallet app runs in the context of the `Spacemesh App` in a web browser, natively on a mobile device (iOS or Android), or in the Spacemesh App native cross-platform (OS X, Windows or Linux) desktop app.
+### Overview
+- The wallet app runs in the context of the `Spacemesh App` in a web browser, natively on a mobile device (iOS or Android), or in the Spacemesh App native cross-platform (OS X, Windows or Linux) desktop app. The app and the wallet are implemented in Javascript and can npm modules, including modules that contain wasm code.
 
 ### Terminology
-
-- `Wallet App` - the Spacemesh Wallet app. Include the wallet, dashboard and additional features.
-- `Wallet` / `Spacemesh Wallet` - passphrase/pin protected with optional paper backup phrases. Contains one or more accounts. Has a friendly display name. Has a backup-able individual data file. Implemented as a `BIP44 HD Wallet`. Each wallet is associated with only one network.
+- `Wallet App` - the Spacemesh Wallet app. It includes the wallet, dashboard and additional features.
 - `Network` - mainnet, testnet1, testnet2, etc… identified by an id.
-- `Account` - A crypto key-pair.  Account address is its public key. Private key is only accessible to account owner (after unlocking the account’s wallet). Each account is associated with one specific network only. Has a friendly display name. Each account belongs to a specific wallet.
-- `Default Account` - the key pair at index 0 of a Spacemesh Wallet (BIP32 account is constant 0 in the wallet). Additional accounts may be created following the BIP32 addresses scheme.
+- `Spacemesh Wallet` (`Wallet`)
+    - Passphrase / pin (or bio-auth on supported platforms) protected with optional paper backup phrases.
+    - Contains one or more accounts. A default account and optional additional accounts
+    - Has a friendly display name
+    - Has a backup-able individual data file
+    - Implemented using `BIP44 HD Wallet` and additional BIPs
+    - Associated with only one network id
+- `Account`
+    - Has a friendly display name
+    - Always belongs to a specific wallet
+    - Has one BLS signature key-pair (private and public key)
+    - Has an account public address which is its public key
+    - An account private key should be only accessible by account owner (by unlocking the account’s wallet)
+    - Each account is associated with one specific network only
+
+```
+Network Id -> Wallet (random seed) -> Default Account + Optional additional accounts.
+```
+
+- `Signatures Scheme`
+    - Accounts should use BLS signatures.
+    - We need to implement support for deriving BLS signatures from one master random seed by extending [BIP32](https://github.com/bitcoin/bips/blob/master/bip-0032.mediawiki) key derivation, which  only supports `secp256k1` signatures
+- `Default Account` - the accpimt wotj a key pair at index 0 of a Spacemesh Wallet (`BIP32 account` is constant 0 in the wallet). Additional accounts may be created following the BIP32 addresses scheme (extended to support BLS)
+
+### Research Team Tasks
+1. Extend BIP32 signature derivation function to support BLS signatures. e.g. Generate a valid random BLS key pair based on a master random seed
+2. Determine which BLS signatures Javascript library to use or recommend to build our own
+3. Determine the `key derivation function` to be used for encrypting user pin numbers on storage to circumvent brute force attacks on wallet data files. e.g. an implementation of [PKDF2](https://en.wikipedia.org/wiki/PBKDF2)
 
 
 ### Primary Use Cases
 
 #### Create a new Wallet
 
-1. User creates a new user `wallet`.
+1. User creates a new user `wallet`
 
-    - Technically a new `BIP44 HD Wallet` is created for each new wallet
+    - Technically a new `BIP44 HD Wallet` with BLS support is created for each new wallet
     - Each new wallet has a `default user account` which is created from the wallet's first address key-pair (at BIP44 account 0)
     - User may create additional accounts in the wallet for the wallet's network id
     - User may create more than one wallet - each wallet is secured with a different passphrase and optionally with a 12 words mnemonic for paper backups
@@ -25,7 +51,7 @@
     - Note that it is likely that the vast majority of users will only need 1 wallet with 1 account and will never need to create additional accounts or wallets or to switch from the mainnet
     - We are likely to automate this step in the UX for the first time user experience. So when a new user opens the app for the first time, a new wallet on mainent is automatically created and the interaction starts from the next step
 
-2. User provides and confirms a passphrase for securing access to the wallet on his or her device.
+2. User provides and confirms a passphrase for securing access to the wallet on his or her device
 
     - User is strongly encouraged to store the passphrase in a password manager such as 1Password
     - The wallet is saved to local storage with a private key derived from the passphrase using a key derivation algorithm (to mitigate brute force attacks against wallet files)
@@ -39,7 +65,7 @@
 
 #### Specify a Spacemesh Node coinbase account
 
-1. User unlocks a wallet using the passphrase (or bio auth) or has just created a new wallet (first app run)
+1. User unlocks a wallet using the passphrase (or bio auth on supported platforms) or has just created a new wallet (first app run)
 
 2. The default user account is presented (account at index 0 for the wallet)
 
