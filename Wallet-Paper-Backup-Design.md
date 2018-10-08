@@ -22,7 +22,7 @@ The wallet will nag the user to create a paper backup for each HD wallet until t
 
 ### Step 1 Mock
 <h1 align="center">
-![](https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/desktop_paper_backup_start.jpg)
+<img src="https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/desktop_paper_backup_start.jpg" />
 
 <img width="300px" src="https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/mobile_backup0.jpg" />
 </h1>
@@ -32,10 +32,9 @@ The wallet will nag the user to create a paper backup for each HD wallet until t
 ## Step 2: Paper Backup Verification
 
 <h1 align="center">
-![](https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/desktop_paper_backup0.jpg)
+<img src="https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/desktop_paper_backup0.jpg" />
 
-![](https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/desktop_paper_backup1.jpg)
-
+<img src="https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/desktop_paper_backup1.jpg" />
 
 <img width="300px" src="https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/mobile_backup1.jpg" />
 
@@ -54,5 +53,5 @@ The wallet will nag the user to create a paper backup for each HD wallet until t
 TODO: missing desktop mock here
 
 <h1 align="center">
-<img width="300px" src="https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/mobile_backuo_done.jpg" />
+<img width="500px" src="https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/mobile_backuo_done.jpg" />
 </h1>
