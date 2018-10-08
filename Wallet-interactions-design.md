@@ -10,10 +10,16 @@ When the wallet is accessed by a user for the first time on a platform, the app 
 
 #### Interaction Design
 - The app creates a new wallet and a new default account for the user automatically
-- The user is prompted to protect his wallet with a passphrase or using bio auth (Face ID, Touch ID, etc...)
+- The user is prompted to protect his wallet with a passphrase or using bio auth (Face ID, Touch ID, etc... if running on a platform which supports these capabilities)
 - User can click on help to get support text about the interactions in each screen
 - Providing a passphrase moves the user to the confirm passphrase step (see below)
 - Using a bio auth method such as Face ID or Touch ID bypasses the confirm passphrase step
+
+#### Tech Notes
+- The new wallet networkId should be the preconfigured app settings. e.g. testNet1 or mainennt
+- The app doesn't need to be connected to the Spacemesh network for this interaction
+- The should be a visual cue regarding which network this wallet is for e.g. - testnet1 or mainnent
+
 ---
 
 #### Passphrase Confirmation Screen Mock
@@ -38,7 +44,6 @@ When the wallet is accessed by a user for the first time on a platform, the app 
 
 #### Visual Elements and Interaction Design
 
-
 - `Account name` - Displays a user-friendly account name. With a reasonable default unique name. e.g. `My Main Account` Clicking on the name should allow user to rename the account
 
 - `Account Address` - Displays a preview of the account public key
@@ -55,5 +60,9 @@ When the wallet is accessed by a user for the first time on a platform, the app 
 - `Pay button` - Enables user to transfer `Spacemesh Coins` to another account. Clicking on this button should trigger the `Payment use case` interaction
 
 - `Get coins button` - Access testnet faucet (tap) when connected to a testnet, and instructions on how to get paid in `Spacemesh Coins` when connected to a mainnet. On mobile native this should include a method to scan a Spacemesh address QR codes using the mobile phone's camera
+
+#### Tech Motes
+- The app should attempt to connect to the wallet's networkId automatically - see the network connection use case in the main product spec. Summary: first, attempt local node, otherwise use the gateway.
+- The app should always display the current connection status. e.g. connecting, disconnected, connected...
 
 ---
