@@ -2,6 +2,7 @@
 ### Terminology, Use Cases and Requirements
 
 ### Overview
+- We separate the product specs into use cases / requirements guides and visual design / interaction design guides. The use cases describe `what` flows should be supported by the wallet. The interaction design guides describe `how` the features that implement the use cases should look and feel on desktop and mobile screen classes.
 - The wallet app runs in the context of the `Spacemesh App` in a web browser, natively on a mobile device (iOS or Android), or in the Spacemesh App native cross-platform desktop app (on OS X, Windows or Linux). The app and the wallet are implemented in Javascript and can use npm modules, including modules that contain wasm code.
 
 ### Terminology

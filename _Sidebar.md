@@ -1,7 +1,7 @@
 ## Product Guides
 [Wallet Use Cases](https://github.com/spacemeshos/app/wiki/Wallet)
 
-## Design Guides
+## Interaction Design Guides
 
 [App Interactions](https://github.com/spacemeshos/app/wiki/App-Interactions)
 
