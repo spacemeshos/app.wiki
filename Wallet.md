@@ -183,13 +183,6 @@ Note that each wallet has a default account named `My Main Account`.
 
 ----
 
-## Receive Spacemesh Coins Use Cases
-
-### Use Case 14: Receive coins from a testnet tap (foucet)
-### Use Case 15: Buy Spacemesh Coin on an exchange
-### Use Case 16: Display QR code and allow user to copy & share it with payer
-
-----
 ## Tech Notes
 
 - [Research Notes](https://github.com/spacemeshos/app/wiki/Research-Notes)
