@@ -27,12 +27,7 @@ Note that we work using open design methods - where all design work is done in t
 
 ## Interaction Design Guides
 
-### Draft mode:
-- [App Interactions](https://github.com/spacemeshos/app/wiki/App-Interactions)
-- [Wallet Interactions](https://github.com/spacemeshos/app/wiki/wallet-interactions-design)
-- [Wallet Backup Interactions](https://github.com/spacemeshos/app/wiki/Wallet-Paper-Backup-Design)
-- [Wallet Restore Interactions](https://github.com/spacemeshos/app/wiki/Wallet-Restore-Design)
-- [Wallet file format](https://github.com/spacemeshos/app/wiki/Wallet-Data-File-Format)
+Please look at the design guides the Wiki Sidebar.
 
 ### Deep active dev mode - ignore for now:
 - [Payments ](https://github.com/spacemeshos/app/wiki/payments-interaction-desgin)
