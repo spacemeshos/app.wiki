@@ -15,7 +15,7 @@
 
 ## Tech Guides
 
-[Wallet Tech Note](https://github.com/spacemeshos/app/wiki/tech_notes)
+[Wallet Tech Notes](https://github.com/spacemeshos/app/wiki/wallet_tech_notes)
 
 [Wallet Data File format](https://github.com/spacemeshos/app/wiki/Wallet-Data-File-Format)
 

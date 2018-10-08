@@ -194,7 +194,7 @@ Note that each wallet has a default account named `My Main Account`.
 
 - [Research Notes](https://github.com/spacemeshos/app/wiki/research_notes)
 
-- [Tech Notes](https://github.com/spacemeshos/app/wiki/tech_notes)
+- [Tech Notes](https://github.com/spacemeshos/app/wiki/wallet_tech_notes)
 
 ## Visual design
 - [Here](https://github.com/spacemeshos/app/wiki/wallet-interactions-design)
