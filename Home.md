@@ -26,7 +26,13 @@ Note that we work using open design methods - where all design work is done in t
 - Native iOS and Android Apps
 
 ## Interaction Design Guides
+
+### Draft mode:
+- [App Interactions](https://github.com/spacemeshos/app/wiki/App-Interactions)
 - [Wallet Interactions](https://github.com/spacemeshos/app/wiki/wallet-interactions-design)
+- [Wallet file format](Wallet-Data-File-Format.md)
+
+### Deep active dev mode - ignore for now:
 - [Payments ](https://github.com/spacemeshos/app/wiki/payments-interaction-desgin)
 - [Wallet Paper Backup](https://github.com/spacemeshos/app/wiki/Wallet-paper-backup.md)
 

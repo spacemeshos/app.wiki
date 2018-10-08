@@ -2,7 +2,7 @@
 
 [App Interactions](https://github.com/spacemeshos/app/wiki/App-Interactions)
 
-[Wallet Interaction Design](https://github.com/spacemeshos/app/wiki/wallet-interactions-design)
+[Wallet Interactions](https://github.com/spacemeshos/app/wiki/wallet-interactions-design)
 
 [Wallet Paper Backup Interactions](https://github.com/spacemeshos/app/wiki/Wallet-paper-backup)
 
