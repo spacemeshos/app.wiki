@@ -126,7 +126,8 @@ Second Run - existing user wallet
 
 ### Use Case 6: Restore a wallet from paper backup
 
-1. User inputs the wallet's seed 12 words mnemonic
+1. App prompts the user to input the wallet's seed 12 words mnemonic
+2. User inputs the 12 words mnemonic phrases
 2. User inputs a new pin code / passphrase or uses a biometric auth method to secure the new wallet data file in local storage
 3. The wallet is recreated and saved to local storage, protected by the passphrase or the bio auth method
 4. The wallet app starts pulling confirmed transactions for this wallet from the network and displayes them in the UI

@@ -4,7 +4,12 @@
 
 [Wallet Interactions](https://github.com/spacemeshos/app/wiki/wallet-interactions-design)
 
-[Wallet Paper Backup Interactions](https://github.com/spacemeshos/app/wiki/Wallet-paper-backup)
+[Wallet Restore Interactions](https://github.com/spacemeshos/app/wiki/Wallet-Restore-Design)
+
+[Wallet Backup Interactions](https://github.com/spacemeshos/app/wiki/Wallet-Paper-Backup-Design)
+
+[Wallet file format](https://github.com/spacemeshos/app/wiki/Wallet-Data-File-Format)
+
 
 [Payments Interactions](https://github.com/spacemeshos/app/wiki/Payments-Interaction-Design)
 

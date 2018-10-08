@@ -1,7 +1,19 @@
 ## First Time User Experience
-When the wallet is accessed by a user for the first time on a platform, the app should create a new `HD Wallet` for the user based on user-provided passphrase.
 
-### First Time UX Screen Mock
+We'd like to show an intro with few cards on both mobile and desktop before proceeding to the create new wallet flow.
+
+### Intro cards Design
+<h1 align="center">
+<img src="https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/desktop_intro.jpg" />
+
+<img width="700px" src="https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/mobile_walkthrough.jpg" />
+</h1>
+
+User can proceed to restore a wallet or to create a new wallet.
+
+### First Time UX - Wallet creation
+
+When the wallet is accessed by a user for the first time on a platform, the app should create a new `HD Wallet` for the user based on user-provided passphrase.
 
 <h1 align="center">
 <img src="https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/desktop_first_time_pin.jpg" />
