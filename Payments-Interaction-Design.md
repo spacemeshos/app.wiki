@@ -1,3 +1,5 @@
+# NOTE: OLD DRAFT - PLEASE IGNORE FORE NOW
+
 ## Step 1 - Payee Info
 
 User initiates the interaction by clicking the `Pay` button in the main wallet UI. The account displayed in the wallet (default to the HD wallet key-pair at index 0) will be used as the payer account. User needs to specify the payee (coins receiver) Spacemesh account id (public key). There are 4 main ways to specify this address:
