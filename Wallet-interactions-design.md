@@ -4,7 +4,7 @@ When the wallet is accessed by a user for the first time on a platform, the app 
 ### First Time UX Screen Mock
 
 <h1 align="center">
-<img width="1000px" src="https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/desktop_first_time_pin.jpg" />
+<img src="https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/desktop_first_time_pin.jpg" />
 <img width="700px" src="https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/mobile_unlock_new_wallet.jpg" />
 </h1>
 
@@ -38,7 +38,7 @@ When the wallet is accessed by a user for the first time on a platform, the app 
 #### Default Account View
 
 <h1 align="center">
-<img width="1000px" src="https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/desktop_account_first_view.jpg" />
+<img src="https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/desktop_account_first_view.jpg" />
 <img width="700px" src="https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/mobile_account_first_time.jpg" />
 </h1>
 
