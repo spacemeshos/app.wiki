@@ -11,10 +11,7 @@
 
 [Wallet Backup Interactions](https://github.com/spacemeshos/app/wiki/Wallet-Paper-Backup-Design)
 
-[Wallet file format](https://github.com/spacemeshos/app/wiki/Wallet-Data-File-Format)
-
-
 [Payments Interactions](https://github.com/spacemeshos/app/wiki/Payments-Interaction-Design)
 
-## Misc specs
+## Tech Guides
 [Wallet Data File format](https://github.com/spacemeshos/app/wiki/Wallet-Data-File-Format)
