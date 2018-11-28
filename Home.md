@@ -33,7 +33,7 @@ Please look at the design guides the Wiki Sidebar.
 - Focus on the cross-platform desktop app (Electron based for Linux, OS X, Windoz) so only desktop class screens needs to be supported. This reduces the amount of work involved in fully responsive design that target both desktop class screens and mobile size screens
 
 ### Deep active dev mode - ignore for now:
-- [Payments ](https://github.com/spacemeshos/app/wiki/payments-interaction-desgin)
+- [Payments ](https://github.com/spacemeshos/app/wiki/Payments-Interaction-Design)
 - [Wallet Paper Backup](https://github.com/spacemeshos/app/wiki/Wallet-paper-backup.md)
 
 ## Related Projects
