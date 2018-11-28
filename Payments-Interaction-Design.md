@@ -1,12 +1,14 @@
-# Payment interactions
+# Payment interaction
+In this interaction, a user (payer) makes a `Spacemesh coins` payment to another user (payee).
 
 ## Step 1 - Specify Payee Info
 
-User initiates the interaction by clicking the `Pay` button in the main wallet UI. The account displayed in the wallet (default to the HD wallet key-pair at index 0) will be used as the payer account. User needs to specify the payee (coins receiver) Spacemesh account id (public key). There are 4 main ways to specify this address:
+Payer initiates the interaction by clicking the `Pay` button in the main wallet UI. The account currently displayed in the wallet (defaults to the HD wallet key-pair at index 0) will be used as the payer account. Payer needs to specify the payee (coins receiver) Spacemesh account id (public key). There are 3 main ways to specify this address:
 
-1. Paste an address from clipboard
-2. Scan an address QR code
-3. Select an address from `Contacts` - user's Spacemesh address book
+
+1. Paste an address copied from another app
+2. Scan an address QR code (mobile devices only)
+3. Select an address from `Contacts` - The payer wallet's built-in address book
 4. Type an address - JIC as a fallback method
 
 <h1 align="center">
@@ -18,17 +20,17 @@ User initiates the interaction by clicking the `Pay` button in the main wallet U
 </h1>
 
 #### Design Notes
-- On desktop step 1 is combined with step 2. On mobile step 1 and step 2 are separated to 2 screens.
+- On desktop step 1 is combined with step 2 on the same screen. On mobile these steps are separated to 2 screens.
 
 #### Visual Elements
-- Payee text field - address can be typed or pasted here. Address automatically filled-in when a QR code is scanned or when a contact payee is specified
-- `Cancel` button - cancel flow and display main wallet UI (missing from the desktop mock)
-- `Next` button - proceed to step 2
-- `Contacts` button - access address book and specify an address of a contact
+- `Payee text field` - address can be typed or pasted here. Address automatically filled-in when a QR code is scanned or when a contact payee is specified
+- `Cancel button` - cancel flow and display main wallet UI (missing from the desktop mock)
+- `Continue button` - proceed to step 2. Mobile only.
+- `Contacts` button - access address book and specify an address of a contact (see paying to a contact interaction)
 - `Scan` button - scan payee address QR code
 - `Help` button - access help topics for this screen
 
-## Step 2 - Transaction Details (mobile only)
+## Step 2 - Amount to send
 
 User needs to specify the `Spacemesh Coins` amount to transfer to the payee as well as the transaction fees he's willing to pay for the transaction.
 
@@ -37,12 +39,12 @@ User needs to specify the `Spacemesh Coins` amount to transfer to the payee as w
 </h1>
 
 ### Visual Elements
-- Amount field - specify payment amount in `Spacemesh Coins`
-- Fiat value estimate field - displays the estimated fiat value of the payment in a legacy currency, e.g. USD
-- Fee field - specify fee in `Spacemesh Cents`
-- Fee fiat value estimate field - displays the estimated fee fiat value in a legacy currency
-- Help button - display help topics for this screen
-- Back button - go back to step 1
+- `SMC Amount field` - specify payment amount in `Spacemesh Coins`
+- `Fiat value estimate field` - displays the estimated fiat value of the payment in a legacy currency, e.g. USD. User may also input the fiat value and in this case the `SMC amount field` should be updated based on the fiat value. When user specified an SMC amount in the `SMC amount field` the estimated USD amount field should be updated to indicate the fiat value
+- `Fee field` - displays the fee in `Spacemesh Cents`. The fee is auto calculated based on a gas price oracle. The field should also display the estimated fiat value fee.
+- `Fee Options button` - enables the user to specify a custom transaction fee in SMC (or fait) amounts - see below.
+- `Help button` - display help topics for this screen
+- `Back button` - go back to step 1 (mobile only)
 - Next button - confirm the transaction (proceed to step 3)
 ---
 
@@ -56,11 +58,15 @@ User needs to specify the `Spacemesh Coins` amount to transfer to the payee as w
 <img width="700px" src="https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/mobile_tx_gas_options.jpg" />
 </h1>
 
+- User should be able to specify the fee in Fiat or SMC. This is currently not reflected in the mock
+- The `Gas Limit` field is only applicable to smart contract transactions and not to standard coin transfer transaction as they have a fixed gas cost
+- The mocks should be updated to reflect these requirements
+
 ## Step 3 - User Confirmation
 
 - User reviews the transaction data (payee address, amount and fee) and clicks on `Execute` to execute the transaction or `back` to go back to the previous screen (transaction details)
 
-### Missing confirmation screen mock for both desktop and mobile
+### TODO: missing confirmation screen mock for both desktop and mobile
 
 ---
 
@@ -71,7 +77,7 @@ User needs to specify the `Spacemesh Coins` amount to transfer to the payee as w
 <img width="700px" src="https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/mobile_tx_sent_confirm.jpg" />
 </h1>
 
-- Missing confirmation screen for desktop
+- TODO: missing confirmation screen for desktop
 
 This screen displays the transaction status which can be one of:
 1. Submitting transaction to the network...
