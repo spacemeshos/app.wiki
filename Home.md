@@ -34,7 +34,7 @@ Please look at the design guides the Wiki Sidebar.
 
 ### Deep active dev mode - ignore for now:
 - [Payments ](https://github.com/spacemeshos/app/wiki/Payments-Interaction-Design)
-- [Wallet Paper Backup](https://github.com/spacemeshos/app/wiki/Wallet-paper-backup.md)
+- [Wallet Paper Backup](https://github.com/spacemeshos/app/wiki/Wallet-Paper-Backup-Design)
 
 ## Related Projects
 - [Cosmic App Seed](https://blog.cosmos.network/cosmos-ui-release-b841e3afc352)
