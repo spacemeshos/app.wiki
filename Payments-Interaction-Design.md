@@ -48,9 +48,13 @@ User needs to specify the `Spacemesh Coins` amount to transfer to the payee as w
 
 ## Optional step - Fee Options
 
-![](https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/desktop_send_smc_custom_gas.jpg)
+<h1 align="center">
+<img width="100%" src="https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/desktop_send_smc_custom_gas.jpg" />
+</h1>
 
-![](https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/mobile_tx_gas_options.jpg)
+<h1 align="center">
+<img width="700px" src="https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/mobile_tx_gas_options.jpg" />
+</h1>
 
 ## Step 3 - User Confirmation
 
@@ -62,7 +66,11 @@ User needs to specify the `Spacemesh Coins` amount to transfer to the payee as w
 
 ## Step 4 - Transaction Network Confirmation
 
-![](https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/mobile_tx_sent_confirm.jpg)
+
+<h1 align="center">
+<img width="700px" src="https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/mobile_tx_sent_confirm.jpg" />
+</h1>
+
 
 - Missing confirmation screen for desktop
 
