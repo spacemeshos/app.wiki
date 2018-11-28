@@ -1,6 +1,6 @@
-# NOTE: OLD DRAFT - PLEASE IGNORE FORE NOW
+# Payment interactions
 
-## Step 1 - Payee Info
+## Step 1 - Specify Payee Info
 
 User initiates the interaction by clicking the `Pay` button in the main wallet UI. The account displayed in the wallet (default to the HD wallet key-pair at index 0) will be used as the payer account. User needs to specify the payee (coins receiver) Spacemesh account id (public key). There are 4 main ways to specify this address:
 
@@ -9,12 +9,13 @@ User initiates the interaction by clicking the `Pay` button in the main wallet U
 3. Select an address from `Contacts` - user's Spacemesh address book
 4. Type an address - JIC as a fallback method
 
-### Rough Mock
-![](https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/wallet_pay_1.png)
+![](https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/desktop_send_smc.jpg)
+
+![](https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/mobile_send_smc_payee.jpg)
 
 #### Visual Elements
 - Payee text field - address can be typed or pasted here. Address automatically filled-in when a QR code is scanned or when a contact payee is specified
-- `Cancel` button - cancel flow and display main wallet UI
+- `Cancel` button - cancel flow and display main wallet UI (missing from the desktop mock)
 - `Next` button - proceed to step 2
 - `Contacts` button - access address book and specify an address of a contact
 - `Scan` button - scan payee address QR code
@@ -24,9 +25,7 @@ User initiates the interaction by clicking the `Pay` button in the main wallet U
 
 User needs to specify the `Spacemesh Coins` amount to transfer to the payee as well as the transaction fees he's willing to pay for the transaction.
 
-### Rough Mock
-
-![](https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/wallet_pay_2.png)
+![](https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/mobile_send_smc_amt.jpg)
 
 ### Visual Elements
 - Amount field - specify payment amount in `Spacemesh Coins`
@@ -38,17 +37,25 @@ User needs to specify the `Spacemesh Coins` amount to transfer to the payee as w
 - Next button - confirm the transaction (proceed to step 3)
 ---
 
+## Optional step - Fee Options
+
+![](https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/desktop_send_smc_custom_gas.jpg)
+
+![](https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/mobile_tx_gas_options.jpg)
+
 ## Step 3 - User Confirmation
 
-![](https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/wallet_pay_3.png)
-
 User reviews the transaction data (payee address, amount and fee) and clicks on `Execute` to execute the transaction or `back` to go back to the previous screen (transaction details)
+
+### Missing confirmation screen mock for both desktop and mobile
 
 ---
 
 ## Step 4 - Transaction Network Confirmation
 
-![](https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/wallet_pay_4.png)
+![](https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/mobile_tx_sent_confirm.jpg)
+
+### Missing confirmation screen for desktop
 
 This screen displays the transaction status which can be one of:
 1. Submitting transaction to the network...
