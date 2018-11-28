@@ -71,7 +71,6 @@ User needs to specify the `Spacemesh Coins` amount to transfer to the payee as w
 <img width="700px" src="https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/mobile_tx_sent_confirm.jpg" />
 </h1>
 
-
 - Missing confirmation screen for desktop
 
 This screen displays the transaction status which can be one of:
