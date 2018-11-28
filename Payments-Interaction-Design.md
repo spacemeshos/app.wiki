@@ -9,9 +9,16 @@ User initiates the interaction by clicking the `Pay` button in the main wallet U
 3. Select an address from `Contacts` - user's Spacemesh address book
 4. Type an address - JIC as a fallback method
 
-![](https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/desktop_send_smc.jpg)
+<h1 align="center">
+<img width="100%" src="https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/desktop_send_smc.jpg" />
+</h1>
 
-![](https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/mobile_send_smc_payee.jpg)
+<h1 align="center">
+<img width="700px" src="https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/mobile_send_smc_payee.jpg" />
+</h1>
+
+#### Design Notes
+- On desktop step 1 is combined with step 2. On mobile step 1 and step 2 are separated to 2 screens.
 
 #### Visual Elements
 - Payee text field - address can be typed or pasted here. Address automatically filled-in when a QR code is scanned or when a contact payee is specified
@@ -21,11 +28,13 @@ User initiates the interaction by clicking the `Pay` button in the main wallet U
 - `Scan` button - scan payee address QR code
 - `Help` button - access help topics for this screen
 
-## Step 2 - Transaction Details
+## Step 2 - Transaction Details (mobile only)
 
 User needs to specify the `Spacemesh Coins` amount to transfer to the payee as well as the transaction fees he's willing to pay for the transaction.
 
-![](https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/mobile_send_smc_amt.jpg)
+<h1 align="center">
+<img width="700px" src="https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/mobile_send_smc_amt.jpg" />
+</h1>
 
 ### Visual Elements
 - Amount field - specify payment amount in `Spacemesh Coins`
@@ -45,7 +54,7 @@ User needs to specify the `Spacemesh Coins` amount to transfer to the payee as w
 
 ## Step 3 - User Confirmation
 
-User reviews the transaction data (payee address, amount and fee) and clicks on `Execute` to execute the transaction or `back` to go back to the previous screen (transaction details)
+- User reviews the transaction data (payee address, amount and fee) and clicks on `Execute` to execute the transaction or `back` to go back to the previous screen (transaction details)
 
 ### Missing confirmation screen mock for both desktop and mobile
 
@@ -55,7 +64,7 @@ User reviews the transaction data (payee address, amount and fee) and clicks on 
 
 ![](https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/mobile_tx_sent_confirm.jpg)
 
-### Missing confirmation screen for desktop
+- Missing confirmation screen for desktop
 
 This screen displays the transaction status which can be one of:
 1. Submitting transaction to the network...
@@ -64,8 +73,11 @@ This screen displays the transaction status which can be one of:
 
 Once the transaction was submitted, the screen displays an URL to track the pending transaction status.
 
+- Need mocks for these
+
 ### Available Commands
 - A `Copy` button copies the tracking URL. User can get transaction info using the url on the Spacemesh network stats web site
 - `Save to Contacts` - prompt to add payee to contacts if he's not already a contact. Clicking this button prompts user to enter the contact's name and adds the payee address to the wallet's address book
 - `Done` button - end the interaction and go back to the main wallet screen
 - Transaction should be automatically added to the wallet's `transactions log` and should be accessible at a later time to the user
+- After a transaction is executed - the app should display the transactions log screen so user can track transaction progress in a non-modal blocking way.
