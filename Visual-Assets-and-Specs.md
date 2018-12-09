@@ -1,3 +1,6 @@
+# Reference Design Deck
+![Revision 0.1 - Desktop Screens](/design/resources/Desktop_UX_ref_design_0.1.pdf)
+
 # Design Specs Mobile
 https://xd.adobe.com/spec/7338ce76-6817-4e69-6cda-f53f7505738d-0509/ 
 
