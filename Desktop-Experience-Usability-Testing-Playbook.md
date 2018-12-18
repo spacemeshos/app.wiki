@@ -1,3 +1,6 @@
+# User Persona
+Tech-savvy gamer who owns a desktop PC. Does not use another crypto wallet.
+
 # User Story 1
 
 ## Awards Account
