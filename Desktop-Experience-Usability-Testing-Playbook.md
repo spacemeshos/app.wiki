@@ -8,8 +8,11 @@ Tech-savvy gamer who owns a desktop PC. Does not use another crypto wallet.
 # User Story 1
 
 ## Awards Account
-You just installed and started the `Spacemesh full node` and it prompted you to set a `user account` to receive validation awards using the Spacemesh App. You have installed and opened the Spacemesh App. Your goal is to provide an account to the full node as instructed. You open the app on the desktop and see this screen...
 
+TODO: mockup full node welcome screen.
+
+You just installed and started the `Spacemesh full node` and it prompted you to set a `user account` to receive validation awards using the Spacemesh App. You have installed and opened the Spacemesh App. Your goal is to provide an account to the full node as instructed. You open the app on the desktop and see this screen...
+This ends when an award is paid to the user and he sees it in his wallet.
 
 # User Story 2
 ## Paying Bob
