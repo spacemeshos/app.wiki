@@ -1,15 +1,14 @@
 # User Persona
-Tech-savvy gamer who owns a desktop PC. Does not use another crypto wallet.
+Tech-savvy gamer who owns a desktop PC. Does not necessarily use another crypto wallet.
 
-# Background Story
-- Spacemesh computer and full nodes
-- Validator awards
+# Background
+- The Spacemesh platform and Spacemesh full node - basic understanding
+- Spacemesh Coin
+- Validator awards - what are these?
 
 # User Story 1
 
 ## Awards Account
-
-TODO: mockup full node welcome screen.
 
 You just installed and started the `Spacemesh full node` and it prompted you to set a `user account` to receive validation awards using the Spacemesh App. You have installed and opened the Spacemesh App. Your goal is to provide an account to the full node as instructed. You open the app on the desktop and see this screen...
 This ends when an award is paid to the user and he sees it in his wallet. User has 10 Spacemesh Coin in his account.
