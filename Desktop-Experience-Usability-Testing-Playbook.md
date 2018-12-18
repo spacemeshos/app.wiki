@@ -1,6 +1,10 @@
 # User Persona
 Tech-savvy gamer who owns a desktop PC. Does not use another crypto wallet.
 
+# Background Story
+- Spacemesh computer and full nodes
+- Validator awards
+
 # User Story 1
 
 ## Awards Account
