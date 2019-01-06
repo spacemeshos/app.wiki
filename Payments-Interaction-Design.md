@@ -60,6 +60,7 @@ User needs to specify the `Spacemesh Coins` amount to transfer to the payee as w
 
 - User should be able to specify the fee in Fiat or SMC. This is currently not reflected in the mock
 - The `Gas Limit` field is only applicable to smart contract transactions and not to standard coin transfer transaction as they have a fixed gas cost
+- Remove usage of `gas` and use `transaction fee` - gas is only applicable to smart contract transactions
 - The mocks should be updated to reflect these requirements
 
 ## Step 3 - User Confirmation
@@ -71,7 +72,6 @@ User needs to specify the `Spacemesh Coins` amount to transfer to the payee as w
 ---
 
 ## Step 4 - Transaction Network Confirmation
-
 
 <h1 align="center">
 <img width="700px" src="https://raw.githubusercontent.com/spacemeshos/app/master/design/resources/mocks2.0/mobile_tx_sent_confirm.jpg" />
@@ -86,7 +86,7 @@ This screen displays the transaction status which can be one of:
 
 Once the transaction was submitted, the screen displays an URL to track the pending transaction status.
 
-- Need mocks for these
+- TODO: need mocks for these
 
 ### Available Commands
 - A `Copy` button copies the tracking URL. User can get transaction info using the url on the Spacemesh network stats web site
