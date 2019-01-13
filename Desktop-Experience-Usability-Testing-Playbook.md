@@ -31,5 +31,3 @@ Tech-savvy gamer who owns a desktop PC. Does not necessarily use another crypto 
 
 # Usability Test Prototype
 https://xd.adobe.com/view/b9dc8f9c-68ee-4fd2-6422-1db93647ae47-cfed/?fullscreen
-
-<iframe width="1280" height="800" src="https://xd.adobe.com/embed/b9dc8f9c-68ee-4fd2-6422-1db93647ae47-cfed/?fullscreen" frameborder="0" allowfullscreen></iframe>
