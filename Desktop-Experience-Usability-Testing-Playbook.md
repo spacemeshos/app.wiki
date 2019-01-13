@@ -28,3 +28,6 @@ Tech-savvy gamer who owns a desktop PC. Does not necessarily use another crypto 
 - You agreed with Alice that she should pay you 3 Spacemesh coins. 
 - She asks you to send her your account address in 1:1 chat session on WhatsApp. 
 - Your goal is enable Alice to pay you...
+
+# Usability Test Prototype
+https://xd.adobe.com/view/b9dc8f9c-68ee-4fd2-6422-1db93647ae47-cfed/?fullscreen
